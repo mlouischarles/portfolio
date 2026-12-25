@@ -51,20 +51,20 @@
     nav {
       display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
       justify-content: space-between; align-items: center;
-      padding: 1.25rem 4rem;
+      padding: 1.25rem max(4rem, calc((100% - 62rem) / 2));
       border-bottom: 1px solid var(--border);
     }
     nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.88rem; padding: 0.25rem 0; }
     nav a:hover { color: var(--accent); text-decoration: underline; }
     nav .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
 
-    .hero { background: #0d2b1e; color: #fff; padding: 4rem; }
+    .hero { background: #0d2b1e; color: #fff; padding: 4rem max(4rem, calc((100% - 62rem) / 2)); }
     .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.75rem); line-height: 1.1; margin-bottom: 1rem; }
     .hero h1 em { color: #a9c4b7; }
     .hero p { max-width: 60ch; color: #dce8e2; }
     .hero p + p { margin-top: 0.75rem; }
 
-    main section { padding: 3.5rem 4rem; border-bottom: 1px solid var(--border); }
+    main section { padding: 3.5rem max(4rem, calc((100% - 62rem) / 2)); border-bottom: 1px solid var(--border); }
     .inner { max-width: 62rem; }
     h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.5vw, 2.1rem); line-height: 1.2; margin-bottom: 0.75rem; }
     h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
@@ -97,6 +97,13 @@
     .tier .rent small { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); }
     .tier .note { margin-top: 0.85rem; padding: 0.75rem 0.85rem; background: var(--paper-warm); border-left: 3px solid var(--field-border); font-size: 0.92rem; }
 
+    .single { max-width: 40rem; margin-bottom: 2rem; }
+    .single h3 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.25; margin-bottom: 0.75rem; }
+    .single .left { margin-top: 0.75rem; }
+    .compare { margin-bottom: 2rem; }
+    .compare p { max-width: 68ch; }
+    .compare p + p { margin-top: 0.75rem; }
+
     .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .panel { background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 1.5rem; }
     .message { max-width: 68ch; margin-bottom: 1.5rem; }
@@ -114,7 +121,7 @@
     .fmr dt { color: var(--ink-soft); }
     .fmr dd { font-family: var(--serif); font-size: 1.6rem; }
 
-    footer { padding: 2.5rem 4rem; background: var(--paper-warm); color: var(--ink-soft); }
+    footer { padding: 2.5rem max(4rem, calc((100% - 62rem) / 2)); background: var(--paper-warm); color: var(--ink-soft); }
 
     @media (max-width: 900px) {
       nav { padding: 1rem 1.25rem; }
@@ -139,7 +146,7 @@
 <main>
   <div class="hero">
     <h1>Rentwise <em>Austin</em></h1>
-    <p>See what rent could fit your budget. Enter four monthly amounts and get three rent options.</p>
+    <p>See what rent could fit your budget. Enter four monthly amounts and get up to three rent options.</p>
     <p>Nothing you type is saved or sent anywhere. The math happens in your browser.</p>
   </div>
 
@@ -231,6 +238,8 @@
   // All money is kept as whole cents, so there are no decimal rounding errors.
   var MAX_CENTS = 1000000 * 100;
   var SMALL_CUSHION_CENTS = 100 * 100;
+  // HUD Fair Market Rent, one bedroom, Austin metro, fiscal year 2027. Update with the reference section below the results.
+  var HUD_ONE_BEDROOM_CENTS = 1530 * 100;
   var TIERS = [
     { name: 'Conservative', percent: 30 },
     { name: 'Moderate', percent: 35 },
@@ -277,6 +286,9 @@
       return result;
     }
 
+    // Too little pay for even one whole dollar at the lowest tier.
+    if (input.income * 30 / 100 < 100) { result.kind = 'tiny-income'; return result; }
+
     result.kind = 'tiers';
     result.tiers = TIERS.map(function (tier) {
       var target = Math.floor(input.income * tier.percent / 100);
@@ -287,6 +299,7 @@
         rent: rent, left: available - rent, lowered: rent < targetRent
       };
     });
+    result.allSame = result.tiers.every(function (tier) { return tier.rent === result.tiers[0].rent; });
     return result;
   }
 
@@ -326,6 +339,44 @@
     var cushion = cushionNote(tier.left);
     if (cushion) card.appendChild(el('p', 'note cushion', cushion));
     return card;
+  }
+
+  // One card for when debts, expenses and savings bring all three tiers to the same rent.
+  function singleCard(result) {
+    var lowest = result.tiers[0];
+    var share = lowest.percent + '% of your take-home pay (' + money(lowest.target) + ')';
+    var card = el('div', 'tier single');
+    card.appendChild(el('h3', '', 'The most you can afford is ' + money(lowest.rent) + ' a month'));
+    card.appendChild(el('p', '', 'After debts, expenses and savings, you have ' + money(result.available) + ' left. ' +
+      (result.available < lowest.target ? 'That is less than ' : 'That is about the same as ') + share +
+      ', our lowest option. So all three options come out the same.'));
+    card.appendChild(el('p', 'left', money(lowest.left) + ' left each month, after rent and savings'));
+    var cushion = cushionNote(lowest.left);
+    if (cushion) card.appendChild(el('p', 'note cushion', cushion));
+    return card;
+  }
+
+  function comparison(result) {
+    var reach = result.tiers.filter(function (tier) { return tier.rent >= HUD_ONE_BEDROOM_CENTS; });
+    var many = !result.allSame;
+    var panel = el('div', 'panel compare');
+    panel.appendChild(el('h3', '', 'How this compares with Austin rents'));
+    panel.appendChild(el('p', '', 'HUD, the U.S. housing department, lists ' + money(HUD_ONE_BEDROOM_CENTS) +
+      ' a month for a one-bedroom in the Austin area. HUD\u2019s figure includes basic utilities. Your ' +
+      (many ? 'options do' : 'amount does') + ' not, unless you added utilities to your expenses.'));
+    if (!reach.length) {
+      panel.appendChild(el('p', '', (many ? 'All your options are' : 'Your amount is') +
+        ' below that. That can be hard to see, but you still have choices. HUD\u2019s figure is an estimate for the whole area, and some places cost less.'));
+      panel.appendChild(el('p', '', 'A good next step is to look at sharing a place. Splitting rent and utilities can make your part smaller. You could also look at smaller places.'));
+    } else {
+      var text;
+      if (!many) text = 'Your amount reaches that figure.';
+      else if (reach.length === 3) text = 'All three of your options reach that figure.';
+      else if (reach.length === 2) text = 'Your Moderate and Stretch options reach that figure. Your Conservative option is below it.';
+      else text = 'Only your Stretch option reaches that figure. It also leaves you the least each month.';
+      panel.appendChild(el('p', '', text + ' A good next step is to ask what utilities cost before you choose a place.'));
+    }
+    return panel;
   }
 
   function explanation(result) {
@@ -391,6 +442,12 @@
         'This works if your debts, expenses and savings stay the same. You bring home ' + money(result.input.income) + ' now.'));
       body.appendChild(options);
       body.appendChild(explanation(result));
+    } else if (result.allSame) {
+      title.textContent = 'Your rent result';
+      body.appendChild(singleCard(result));
+      body.appendChild(comparison(result));
+      body.appendChild(explanation(result));
+      spokenSummary = 'The most you can afford is ' + money(result.tiers[0].rent) + ' a month, with ' + money(result.tiers[0].left) + ' left.';
     } else {
       title.textContent = 'Your rent options';
       body.appendChild(el('p', 'lead', 'Conservative keeps rent lowest. Stretch goes highest and leaves you the least.'));
@@ -398,6 +455,7 @@
       list.setAttribute('role', 'list');
       result.tiers.forEach(function (tier) { list.appendChild(tierCard(tier, result.available)); });
       body.appendChild(list);
+      body.appendChild(comparison(result));
       body.appendChild(explanation(result));
       spokenSummary = result.tiers.map(function (tier) {
         return tier.name + ': ' + money(tier.rent) + ' rent, ' + money(tier.left) + ' left' + (tier.lowered ? ', lowered' : '');
