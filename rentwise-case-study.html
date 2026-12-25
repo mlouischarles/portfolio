@@ -76,7 +76,7 @@
 
     /* HERO */
     .case-hero {
-      background: #0d2b1e; padding: 6rem 4rem; position: relative; overflow: hidden;
+      background: #0d2b1e; padding: 6rem max(4rem, calc((100% - 70rem) / 2)); position: relative; overflow: hidden;
       min-height: 500px; display: flex; flex-direction: column; justify-content: flex-end;
     }
     .case-hero::before {
@@ -85,7 +85,7 @@
       background: radial-gradient(circle, rgba(29,106,78,0.3) 0%, transparent 70%);
     }
     .case-hero::after {
-      content: ''; position: absolute; bottom: -60px; left: 4rem;
+      content: ''; position: absolute; bottom: -60px; left: max(4rem, calc((100% - 70rem) / 2));
       width: 260px; height: 260px; border-radius: 50%;
       border: 1px solid rgba(200,98,42,0.15);
     }
@@ -105,7 +105,7 @@
     .hero-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; text-transform: uppercase; }
 
     /* SECTIONS */
-    .case-section { padding: 5rem 4rem; border-bottom: 1px solid var(--border); }
+    .case-section { padding: 5rem max(4rem, calc((100% - 70rem) / 2)); border-bottom: 1px solid var(--border); }
     .case-section:last-child { border-bottom: none; }
     .section-eyebrow { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
     .eyebrow-num { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
@@ -212,7 +212,7 @@
     .reflection-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
 
     /* FOOTER */
-    .case-footer { padding: 5rem 4rem; background: var(--paper-warm); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .case-footer { padding: 5rem max(4rem, calc((100% - 70rem) / 2)); background: var(--paper-warm); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .footer-text h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.5rem; }
     .footer-text p { font-size: 0.88rem; color: var(--ink-soft); }
     .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -343,7 +343,7 @@
         </div>
         <div>
           <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">What I Did</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Scoped and designed an AI-powered affordability calculator focused on clarity, not listings.</p>
+          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Scoped and designed an affordability calculator focused on clarity, not listings.</p>
         </div>
         <div>
           <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Key Decision</h4>
@@ -424,6 +424,11 @@
       </div>
       <p class="prose reveal">These were the most important product decisions I made to keep the concept focused, testable, and relevant to the user problem.</p>
       <div class="features-grid reveal">
+        <div class="feature-card">
+          <div class="feature-icon">🔎</div>
+          <h3>Plain Math Instead of AI</h3>
+          <p>The original prototype asked AI to work out the rent. For the working version, I chose plain math. The same numbers should always give the same answer, and people should be able to see how it was worked out.</p>
+        </div>
         <div class="feature-card">
           <div class="feature-icon">📍</div>
           <h3>Austin-Only MVP</h3>
