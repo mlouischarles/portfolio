@@ -6,16 +6,17 @@
   <title>Marc A. Louis-Charles — Product Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="text.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --ink: #111110;
       --ink-soft: #55554e;
-      --ink-muted: #99998f;
       --paper: #fafaf8;
       --paper-warm: #f3f2ee;
       --accent: #c8622a;
+      --accent-text: #a65123; /* same orange, darker, for text on light backgrounds */
       --accent-light: #f5ede6;
       --border: #e4e3de;
       --serif: 'DM Serif Display', Georgia, serif;
@@ -28,7 +29,7 @@
       font-family: var(--sans);
       background: var(--paper);
       color: var(--ink);
-      font-size: 16px;
+      font-size: var(--text-body);
       line-height: 1.6;
       font-weight: 300;
       overflow-x: hidden;
@@ -74,19 +75,19 @@
     .nav-links a {
       text-decoration: none;
       color: var(--ink-soft);
-      font-size: 0.8rem;
+      font-size: var(--text-label);
       font-weight: 400;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover { color: var(--accent-text); }
 
     /* HERO */
     #hero {
       min-height: 100vh;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       padding-top: 68px;
     }
     .hero-left {
@@ -97,11 +98,11 @@
       border-right: 1px solid var(--border);
     }
     .hero-tag {
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 1.5rem;
       animation: fadeUp 0.6s 0.1s ease both;
     }
@@ -115,11 +116,11 @@
     }
     .hero-name em { font-style: italic; color: var(--ink-soft); }
     .hero-desc {
-      font-size: 1rem;
+      font-size: var(--text-body);
       color: var(--ink-soft);
-      max-width: 40ch;
+      max-width: var(--measure);
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: var(--leading);
       animation: fadeUp 0.6s 0.3s ease both;
     }
     .hero-actions {
@@ -136,26 +137,26 @@
       color: var(--paper);
       text-decoration: none;
       padding: 0.85rem 1.75rem;
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 500;
       letter-spacing: 0.04em;
       transition: background 0.2s, transform 0.2s;
     }
-    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-primary:hover { background: var(--accent-text); transform: translateY(-2px); }
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       color: var(--ink-soft);
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 400;
       letter-spacing: 0.04em;
       padding-bottom: 2px;
       border-bottom: 1px solid var(--border);
       transition: color 0.2s, border-color 0.2s;
     }
-    .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+    .btn-ghost:hover { color: var(--accent-text); border-color: var(--accent); }
 
     .hero-right {
       display: flex;
@@ -167,7 +168,7 @@
     }
     .hero-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2px;
     }
     .stat-card {
@@ -187,7 +188,7 @@
       margin-bottom: 0.3rem;
     }
     .stat-label {
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       color: var(--ink-muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -197,7 +198,7 @@
       align-items: center;
       gap: 0.75rem;
       color: var(--ink-muted);
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       letter-spacing: 0.1em;
       text-transform: uppercase;
       animation: fadeIn 0.8s 0.8s ease both;
@@ -213,11 +214,11 @@
       margin-bottom: 4rem;
     }
     .section-num {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .section-title {
       font-family: var(--serif);
@@ -229,14 +230,14 @@
     /* ABOUT */
     .about-grid {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: 6rem;
       align-items: start;
     }
     .about-body p {
-      font-size: 1rem;
+      font-size: var(--text-body);
       color: var(--ink-soft);
-      line-height: 1.9;
+      line-height: var(--leading);
       margin-bottom: 1.25rem;
     }
     .about-body p strong { color: var(--ink); font-weight: 500; }
@@ -249,26 +250,26 @@
     }
     .aside-item:hover { border-left-color: var(--accent); background: var(--accent-light); }
     .aside-item h4 {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 0.4rem;
       font-weight: 500;
     }
-    .aside-item p { font-size: 0.88rem; color: var(--ink-soft); }
+    .aside-item p { font-size: var(--text-card); color: var(--ink-soft); }
 
     /* CASE STUDIES */
     #work { background: var(--paper-warm); }
 
     .featured-case {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
       margin-bottom: 2px;
       background: var(--border);
       gap: 2px;
     }
-    .featured-visual {
+    .featured-visual { gap: 1.5rem;
       background: var(--accent-light);
       padding: 4rem;
       display: flex;
@@ -298,11 +299,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       position: relative;
       z-index: 1;
     }
@@ -330,7 +331,7 @@
       padding: 0.3rem 0.75rem;
       background: var(--paper);
       border: 1px solid var(--border);
-      font-size: 0.68rem;
+      font-size: var(--text-small);
       color: var(--ink-soft);
       letter-spacing: 0.04em;
     }
@@ -342,7 +343,7 @@
       justify-content: center;
     }
     .case-eyebrow {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -357,13 +358,13 @@
       margin-bottom: 1.25rem;
     }
     .case-desc {
-      font-size: 0.95rem;
+      font-size: var(--text-card);
       color: var(--ink-soft);
-      line-height: 1.85;
+      line-height: var(--leading);
       margin-bottom: 2rem;
     }
     .case-metrics {
-      display: flex;
+      display: flex; flex-wrap: wrap;
       gap: 2.5rem;
       margin-bottom: 2.5rem;
       padding: 1.5rem 0;
@@ -378,16 +379,17 @@
       margin-bottom: 0.2rem;
     }
     .metric-label {
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
     .case-link {
       display: inline-flex;
+      white-space: nowrap;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 500;
       color: var(--ink);
       text-decoration: none;
@@ -397,13 +399,13 @@
       width: fit-content;
       transition: color 0.2s, border-color 0.2s;
     }
-    .case-link:hover { color: var(--accent); border-color: var(--accent); }
+    .case-link:hover { color: var(--accent-text); border-color: var(--accent); }
     .case-link svg { transition: transform 0.2s; }
     .case-link:hover svg { transform: translateX(4px); }
 
     .cases-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2px;
       background: var(--border);
     }
@@ -439,13 +441,13 @@
     .card-num {
       font-family: var(--serif);
       font-size: 2rem;
-      color: var(--border);
+      color: var(--ink-muted);
       line-height: 1;
     }
     .card-placeholder {
       position: absolute;
       top: 1rem; right: 1rem;
-      font-size: 0.62rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -461,9 +463,9 @@
       font-style: italic;
     }
     .card-body {
-      font-size: 0.85rem;
+      font-size: var(--text-card);
       color: var(--ink-muted);
-      line-height: 1.75;
+      line-height: var(--leading);
     }
     .card-footer {
       margin-top: auto;
@@ -472,7 +474,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -481,23 +483,23 @@
     /* SKILLS */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11.5rem, (100% - 4rem) / 4)), 1fr));
       gap: 2px;
       background: var(--border);
       margin-bottom: 4rem;
     }
     .skill-group { background: var(--paper); padding: 2rem; }
     .skill-group-label {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-bottom: 1.25rem;
     }
     .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
     .skill-list li {
-      font-size: 0.88rem;
+      font-size: var(--text-card);
       color: var(--ink-soft);
       display: flex;
       align-items: center;
@@ -515,20 +517,20 @@
       padding: 0.4rem 1rem;
       background: var(--paper-warm);
       border: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: var(--text-small);
       color: var(--ink-soft);
       letter-spacing: 0.02em;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
-    .tool-tag:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+    .tool-tag:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent-text); }
 
     /* CONTACT */
     #contact { background: var(--ink); border-top: none; }
-    #contact .section-num { color: rgba(200,98,42,0.8); }
+    #contact .section-num { color: var(--accent); }
     #contact .section-title { color: var(--paper); }
     .contact-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
       gap: 6rem;
       align-items: start;
       position: relative;
@@ -543,9 +545,9 @@
       font-style: italic;
     }
     .contact-sub {
-      font-size: 0.9rem;
-      color: rgba(250,250,248,0.45);
-      line-height: 1.8;
+      font-size: var(--text-card);
+      color: var(--on-dark-muted);
+      line-height: var(--leading);
       margin-bottom: 2.5rem;
     }
     .contact-email {
@@ -574,29 +576,31 @@
       background: rgba(255,255,255,0.04);
       color: rgba(250,250,248,0.6);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: var(--text-card);
       letter-spacing: 0.03em;
       transition: background 0.2s, color 0.2s;
     }
     .contact-link-item:hover { background: rgba(200,98,42,0.15); color: var(--paper); }
     .contact-footer {
       margin-top: 5rem;
+      flex-wrap: wrap;
+      gap: 0.5rem 2rem;
       padding-top: 2rem;
       border-top: 1px solid rgba(255,255,255,0.08);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
-      color: rgba(250,250,248,0.25);
+      font-size: var(--text-small);
+      color: var(--on-dark-muted);
       letter-spacing: 0.04em;
     }
 
-    .grid-3-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
-    .grid-2-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .grid-freedom { display: grid; grid-template-columns: 1fr 1.4fr; margin-top: 2px; background: var(--border); gap: 2px; }
-    .grid-rentwise { display: grid; grid-template-columns: 1.4fr 1fr; margin-top: 2px; background: var(--border); gap: 2px; }
+    .grid-3-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+    .grid-2-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
+    .grid-freedom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); margin-top: 2px; background: var(--border); gap: 2px; }
+    .grid-rentwise { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); margin-top: 2px; background: var(--border); gap: 2px; }
     .flex-wrap-metrics { display: flex; gap: 2rem; flex-wrap: wrap; }
-    .panel-visual { padding: 3.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 460px; position: relative; overflow: hidden; }
+    .panel-visual { gap: 1.5rem; padding: 3.5rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 460px; position: relative; overflow: hidden; }
     .panel-content { padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; background: var(--paper); }
 
     /* RESPONSIVE & PERSISTENT BAR */
@@ -619,7 +623,7 @@
       pointer-events: auto;
       color: var(--paper);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: var(--text-small);
       font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
@@ -637,7 +641,7 @@
       pointer-events: auto; /* Required since parent is none */
     }
     .email-text {
-      font-size: 1rem;
+      font-size: var(--text-body);
       color: white;
       font-family: monospace;
     }
@@ -646,7 +650,7 @@
       border: 1px solid rgba(255,255,255,0.2);
       color: rgba(255,255,255,0.8);
       padding: 4px 12px;
-      font-size: 0.7rem;
+      font-size: var(--text-label);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
@@ -658,24 +662,24 @@
 
     .desktop-only-email { display: none; }
     .mobile-only-email { display: block; }
-    @media (min-width: 768px) {
+    @media (min-width: 48em) {
       .desktop-only-email { display: flex; }
       .mobile-only-email { display: none !important; }
     }
 
     body { padding-bottom: 60px; } /* Prevent content from hiding behind the fixed bar */
 
-    @media (max-width: 900px) {
+    @media (max-width: 56.25em) {
       .persistent-contact-bar {
         justify-content: space-around;
         gap: 0;
       }
       .persistent-contact-bar a {
-        font-size: 0.8rem;
+        font-size: var(--text-small);
       }
       .hero-actions { display: flex; flex-direction: column; width: 100%; gap: 1rem; align-items: stretch; }
       .btn-primary, .btn-ghost { width: 100%; justify-content: center; text-align: center; }
-      .grid-3-cols, .grid-2-cols, .grid-freedom, .grid-rentwise { grid-template-columns: 1fr; }
+      .grid-3-cols, .grid-2-cols, .grid-freedom, .grid-rentwise { grid-template-columns: minmax(0, 1fr); }
       .flex-wrap-metrics { gap: 1rem; }
       .panel-visual { padding: 2rem; min-height: 300px; }
       .panel-content { padding: 2rem; }
@@ -684,58 +688,60 @@
 
       nav { padding: 1rem 1.5rem; }
       .nav-links { gap: 1.5rem; }
-      #hero { grid-template-columns: 1fr; }
+      #hero { grid-template-columns: minmax(0, 1fr); }
       .hero-left { padding: 4rem 1.5rem; border-right: none; }
       .hero-right { padding: 2rem 1.5rem; }
       section { padding: 4rem 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      .featured-case { grid-template-columns: 1fr; }
-      .cases-grid { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .featured-case { grid-template-columns: minmax(0, 1fr); }
+      .cases-grid { grid-template-columns: minmax(0, 1fr); }
+      .skills-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
     }
 
     /* Small phones: let the menu wrap so nothing is cut off */
-    @media (max-width: 480px) {
+    @media (max-width: 30em) {
       nav { flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.75rem 1rem; }
       .nav-links { flex-wrap: wrap; gap: 0.25rem 0.75rem; }
-      .nav-links a { font-size: 0.7rem; }
+      .nav-links a { font-size: var(--text-small); }
       #hero { grid-template-columns: minmax(0, 1fr); }
       .hero-name { font-size: 2.4rem; }
       .featured-case, .cases-grid, .grid-3-cols, .grid-2-cols, .grid-freedom, .grid-rentwise, .skills-grid { grid-template-columns: minmax(0, 1fr); }
       .case-metrics { flex-wrap: wrap; gap: 1rem 1.5rem; }
-      .panel-content h3 { overflow-wrap: anywhere; }
+      .panel-content h3 { font-size: 1.8rem !important; }
+      .stat-card { padding: 1.25rem 0.75rem; }
+      .stat-label { letter-spacing: 0.04em; }
     }
 
-    @media (min-width: 1024px) {
-      body { font-size: 18px !important; }
+    @media (min-width: 64em) {
+      body { font-size: var(--text-body) !important; }
       .case-card .card-title { font-size: 1.3rem !important; }
-      .case-card .card-body { font-size: 0.95rem !important; }
-      .case-card span.chip, .case-card span { font-size: 0.75rem !important; }
+      .case-card .card-body { font-size: var(--text-card) !important; }
+      .case-card span.chip, .case-card span { font-size: var(--text-small) !important; }
       .case-card .card-num { font-size: 1.5rem !important; }
       .featured-case .case-title { font-size: 2.5rem !important; }
-      .featured-case .case-desc { font-size: 1rem !important; max-width: 65ch !important; }
-      .featured-case .case-eyebrow { font-size: 0.8rem !important; }
+      .featured-case .case-desc { font-size: var(--text-body) !important; max-width: var(--measure) !important; }
+      .featured-case .case-eyebrow { font-size: var(--text-label) !important; }
       .featured-case .metric-val, .case-card .metric-val { font-size: 2rem !important; }
-      .featured-case .metric-label, .case-card .metric-label { font-size: 0.8rem !important; }
+      .featured-case .metric-label, .case-card .metric-label { font-size: var(--text-label) !important; }
 
-      .feature-label { font-size: 0.78rem !important; }
-      .feature-desc { font-size: 0.85rem !important; }
-      .featured-content p, .wide-card-desc { max-width: 65ch !important; }
+      .feature-label { font-size: var(--text-small) !important; }
+      .feature-desc { font-size: var(--text-card) !important; }
+      .featured-content p, .wide-card-desc { max-width: var(--measure) !important; }
 
       .fineq-featured .card-title { font-size: 2.5rem !important; }
-      .fineq-featured .card-body { font-size: 1rem !important; max-width: 65ch !important; }
+      .fineq-featured .card-body { font-size: var(--text-body) !important; max-width: var(--measure) !important; }
 
-      .cases-grid-2-cols { display: grid; grid-template-columns: repeat(2, 1fr) !important; }
+      .cases-grid-2-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
 
-    @media (min-width: 1024px) {
-      body { font-size: 18px; }
+    @media (min-width: 64em) {
+      body { font-size: var(--text-body); }
       .hero-name { font-size: clamp(3.5rem, 5vw, 6rem); }
-      .hero-desc { font-size: 1.1rem; }
-      .prose { font-size: 1.05rem; }
+      .hero-desc { font-size: var(--text-lead); }
+      .prose { font-size: var(--text-body); }
       .section-title { font-size: clamp(2.25rem, 3.5vw, 3.25rem); }
-      .card-body { font-size: 0.95rem; }
+      .card-body { font-size: var(--text-card); }
       .case-title { font-size: 2.5rem; }
       .metric-val { font-size: 2rem; }
       .stat-num { font-size: 3rem; }
@@ -744,7 +750,7 @@
     }
 
     .outcome-pill {
-      font-size: 0.72rem;
+      font-size: var(--text-small);
       font-weight: 500;
       padding: 3px 10px;
       border-radius: 2rem;
@@ -803,27 +809,27 @@
     <p class="hero-tag">AI Product Manager · AI &amp; Platform</p>
     <h1 class="hero-name">AI Product Manager specializing in AI governance and fintech.</h1>
     <p class="hero-desc">I build AI-powered products that turn complex problems into clear decisions, structured workflows, and shipped solutions.</p>
-    <p style="font-size: 0.82rem; color: var(--ink-muted); font-style: italic; margin-top: 0.75rem;">Featured: AI Governance Copilot — model risk tiering, governance generation, and audit gap detection for fintech teams.</p>
+    <p style="font-size: var(--text-small); color: var(--ink-muted); font-style: italic; margin-top: 0.75rem;">Featured: AI Governance Copilot — model risk tiering, governance generation, and audit gap detection for fintech teams.</p>
 
     <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); margin-top: 0.75rem;">
-      <a href="https://www.linkedin.com/in/marc-louis-charles-5764628/" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; color: var(--ink-soft); text-decoration: none;">LinkedIn ↗</a>
-      <a href="https://mlouischarles.github.io/portfolio/Resume.pdf" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; color: var(--ink-soft); text-decoration: none;">Resume ↗</a>
-      <a href="https://github.com/mlouischarles" target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem; color: var(--ink-soft); text-decoration: none;">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/marc-louis-charles-5764628/" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-card); color: var(--ink-soft); text-decoration: none;">LinkedIn ↗</a>
+      <a href="https://mlouischarles.github.io/portfolio/Resume.pdf" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-card); color: var(--ink-soft); text-decoration: none;">Resume ↗</a>
+      <a href="https://github.com/mlouischarles" target="_blank" rel="noopener noreferrer" style="font-size: var(--text-card); color: var(--ink-soft); text-decoration: none;">GitHub ↗</a>
     </div>
 
     <div style="margin-top: 0.75rem;">
-      <p style="font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;">Case Studies</p>
-      <p style="font-size: 0.82rem; color: var(--ink-soft); margin: 0; line-height: 1.7;">
+      <p style="font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin: 0 0 0.5rem;">Case Studies</p>
+      <p style="font-size: var(--text-small); color: var(--ink-soft); margin: 0; line-height: var(--leading);">
         <a href="/portfolio/ai-governance-case-study.html" style="color: var(--ink-soft); text-decoration: none;">AI Governance Copilot</a>
-        <span style="color: var(--border);"> · </span>
+        <span style="color: var(--ink-muted);"> · </span>
         <a href="/portfolio/finequity-case-study.html" style="color: var(--ink-soft); text-decoration: none;">finEQUITY</a>
-        <span style="color: var(--border);"> · </span>
+        <span style="color: var(--ink-muted);"> · </span>
         <a href="/portfolio/travel-access-case-study.html" style="color: var(--ink-soft); text-decoration: none;">Travel Access</a>
-        <span style="color: var(--border);"> · </span>
+        <span style="color: var(--ink-muted);"> · </span>
         <a href="/portfolio/rentwise-case-study.html" style="color: var(--ink-soft); text-decoration: none;">Rentwise</a>
-        <span style="color: var(--border);"> · </span>
+        <span style="color: var(--ink-muted);"> · </span>
         <a href="/portfolio/freedomtrack-case-study.html" style="color: var(--ink-soft); text-decoration: none;">FreedomTrack</a>
-        <span style="color: var(--border);"> · </span>
+        <span style="color: var(--ink-muted);"> · </span>
         <a href="/portfolio/chase-crypto-case-study.html" style="color: var(--ink-soft); text-decoration: none;">Chase Crypto</a>
       </p>
     </div>
@@ -894,7 +900,7 @@
       </div>
       <div class="aside-item">
         <h4>Certifications</h4>
-        <ol style="font-size: 0.88rem; color: var(--ink-soft); margin-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem;">
+        <ol style="font-size: var(--text-card); color: var(--ink-soft); margin-left: 1.2rem; display: flex; flex-direction: column; gap: 0.3rem;">
           <li>CSPO (Certified Scrum Product Owner) — Scrum Alliance</li>
           <li>Product Management Certificate — General Assembly</li>
           <li>AI Prototyping for Established Products — Maven</li>
@@ -940,12 +946,12 @@
           <div class="metric-label">Core technology</div>
         </div>
       </div>
-      <div style="display: flex; gap: 1rem; align-items: center;">
+      <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
         <a href="/portfolio/ai-governance-case-study.html" class="case-link">
           View Case Study
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="https://www.magicpatterns.com/c/nzpwutywwzwegna5dhgecx/preview" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;position:relative;z-index:20;">Live Prototype ↗</a>
+        <a href="https://www.magicpatterns.com/c/nzpwutywwzwegna5dhgecx/preview" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:var(--text-label);letter-spacing:0.06em;text-transform:uppercase;position:relative;z-index:20;">Live Prototype ↗</a>
       </div>
     </div>
   </div>
@@ -979,12 +985,12 @@
           <div class="metric-label">Partnerships</div>
         </div>
       </div>
-      <div style="display:flex; gap:1rem; align-items:center;">
+      <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
         <a href="/portfolio/finequity-case-study.html" class="case-link">
           View Case Study
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="https://effective-lots-047133.framer.app/" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase; position: relative; z-index: 20;">Live site ↗</a>
+        <a href="https://effective-lots-047133.framer.app/" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:var(--text-label);letter-spacing:0.06em;text-transform:uppercase; position: relative; z-index: 20;">Live site ↗</a>
       </div>
     </div>
   </div>
@@ -997,17 +1003,17 @@
         <h3 class="card-title" style="color:var(--ink);font-style:normal;margin:0;">Travel Access</h3>
       </div>
       <div><span class="outcome-pill pill-green">Shipped MVP in 8 weeks</span></div>
-      <a href="https://www.joincolab.io" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.65rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;background:var(--accent-light);padding:0.15rem 0.5rem;border:1px solid rgba(200,98,42,0.2);margin-bottom:0.75rem;">Co.Lab 8-Week Bootcamp</a>
+      <a href="https://www.joincolab.io" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-text);text-decoration:none;background:var(--accent-light);padding:0.15rem 0.5rem;border:1px solid rgba(200,98,42,0.2);margin-bottom:0.75rem;">Co.Lab 8-Week Bootcamp</a>
       <p class="card-body">Led product as PM on an 8-week Co.Lab bootcamp — a top-rated program with a 75% placement rate and alums at Microsoft, Google &amp; Amazon. Conducted user research with 31 participants, identified the packing checklist as the MVP focus, and shipped a live travel app built on React &amp; Ruby on Rails with a global cross-functional team.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.5rem;">
-        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.04em;">Mobile App</span>
-        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.04em;">Travel Tech</span>
-        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.04em;">React · Ruby on Rails</span>
+        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-muted);letter-spacing:0.04em;">Mobile App</span>
+        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-muted);letter-spacing:0.04em;">Travel Tech</span>
+        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-muted);letter-spacing:0.04em;">React · Ruby on Rails</span>
       </div>
       <div class="card-footer">
         <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
-          <a href="/portfolio/travel-access-case-study.html" class="case-link" style="color:var(--accent);border-color:var(--accent);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;">View Case Study <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="https://www.joincolab.io/product/travel-access" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;">Co.Lab page ↗</a>
+          <a href="/portfolio/travel-access-case-study.html" class="case-link" style="color:var(--accent-text);border-color:var(--accent);font-size:var(--text-label);text-transform:uppercase;letter-spacing:0.06em;">View Case Study <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://www.joincolab.io/product/travel-access" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:var(--text-label);letter-spacing:0.06em;text-transform:uppercase;">Co.Lab page ↗</a>
         </div>
       </div>
     </div>
@@ -1017,14 +1023,14 @@
       <div><span class="outcome-pill pill-blue">Sized $1T TAM, targeting 300K sign-ups</span></div>
       <p class="card-body">A product case study for General Assembly proposing a cryptocurrency e-wallet feature inside the Chase mobile app. Defined the problem statement, sized a $1T TAM, conducted client research, built wireframes, and set OKRs targeting 300K new sign-ups and a 9 NPS.</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
-        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.04em;">Fintech</span>
-        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.04em;">Crypto</span>
-        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.04em;">General Assembly</span>
+        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-muted);letter-spacing:0.04em;">Fintech</span>
+        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-muted);letter-spacing:0.04em;">Crypto</span>
+        <span style="padding:0.2rem 0.6rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-muted);letter-spacing:0.04em;">General Assembly</span>
       </div>
       <div class="card-footer">
         <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
-          <a href="/portfolio/chase-crypto-case-study.html" class="case-link" style="color:var(--accent);border-color:var(--accent);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;">View Case Study <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a href="https://docs.google.com/presentation/d/1p8YUTjKUAQfi2bAHfIYfQwrdjsOM99Zy0qetzod3B_o/htmlpresent" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;">View deck ↗</a>
+          <a href="/portfolio/chase-crypto-case-study.html" class="case-link" style="color:var(--accent-text);border-color:var(--accent);font-size:var(--text-label);text-transform:uppercase;letter-spacing:0.06em;">View Case Study <svg width="11" height="11" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a href="https://docs.google.com/presentation/d/1p8YUTjKUAQfi2bAHfIYfQwrdjsOM99Zy0qetzod3B_o/htmlpresent" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;color:var(--ink-muted);text-decoration:none;font-size:var(--text-label);letter-spacing:0.06em;text-transform:uppercase;">View deck ↗</a>
         </div>
       </div>
     </div>
@@ -1037,7 +1043,7 @@
       <div style="position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(34,197,94,0.15);"></div>
       <div style="position:absolute;bottom:-60px;left:3rem;width:160px;height:160px;border-radius:50%;border:1px solid rgba(34,197,94,0.2);"></div>
       <div style="position:relative;z-index:1;">
-        <div style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#15803d;">
+        <div style="display:inline-flex;align-items:center;gap:0.4rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#147b3a;">
           <span style="width:6px;height:6px;border-radius:50%;background:#15803d;display:inline-block;"></span>
           AI-Powered App · 2026
         </div>
@@ -1045,47 +1051,47 @@
       <div style="font-size:5rem;line-height:1;position:relative;z-index:1;">💸</div>
       <div style="position:relative;z-index:1;">
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.5rem;">
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">Next.js</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">TypeScript</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">Supabase</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">OpenRouter</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">2026</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">Next.js</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">TypeScript</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">Supabase</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">OpenRouter</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">2026</span>
         </div>
       </div>
     </div>
     <!-- Content panel -->
     <div class="panel-content">
-      <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem;">Case Study 05</p>
+      <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem;">Case Study 05</p>
       <h3 style="font-family:var(--serif);font-size:2.2rem;color:var(--ink);line-height:1.15;margin-bottom:0.5rem;">FreedomTrack</h3>
       <div><span class="outcome-pill pill-yellow">Live web app</span></div>
-      <p style="font-size:0.95rem;color:var(--ink-soft);line-height:1.85;margin-bottom:2rem;">FreedomTrack is a live web app that helps working professionals see where their money goes and plan how to pay off debt, without connecting a bank. Code does the math, and AI only explains it.</p>
+      <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);margin-bottom:2rem;">FreedomTrack is a live web app that helps working professionals see where their money goes and plan how to pay off debt, without connecting a bank. Code does the math, and AI only explains it.</p>
 
       <!-- Feature grid -->
       <div class="grid-2-cols" style="margin-bottom:2rem;">
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--accent);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.2rem;">Code Does the Math</p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Every number in an AI answer is checked before it is shown</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text);margin-bottom:0.2rem;">Code Does the Math</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Every number in an AI answer is checked before it is shown</p>
         </div>
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--border);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">No Bank Connection</p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Type entries or import a CSV file that is read in the browser and never uploaded</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">No Bank Connection</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Type entries or import a CSV file that is read in the browser and never uploaded</p>
         </div>
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--border);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Monthly Findings</p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Up to three a month. Ask Why? or see how each was calculated</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Monthly Findings</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Up to three a month. Ask Why? or see how each was calculated</p>
         </div>
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--border);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Privacy and Security</p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Never sold as paid extras</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Privacy and Security</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Never sold as paid extras</p>
         </div>
       </div>
 
       <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
-        <a href="/portfolio/freedomtrack-case-study.html" class="case-link" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--ink);padding-bottom:2px;width:fit-content;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink)';this.style.borderColor='var(--ink)';">
+        <a href="/portfolio/freedomtrack-case-study.html" class="case-link" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:var(--text-small);font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--ink);padding-bottom:2px;width:fit-content;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--accent-text)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink)';this.style.borderColor='var(--ink)';">
           View Case Study
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="https://freedomtrack.marclouischarles.com" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--border);padding-bottom:2px;width:fit-content;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--border)';">
+        <a href="https://freedomtrack.marclouischarles.com" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:var(--text-small);font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--border);padding-bottom:2px;width:fit-content;transition:color 0.2s,border-color 0.2s;" onmouseover="this.style.color='var(--accent-text)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--border)';">
           View live app
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1098,45 +1104,45 @@
     <!-- Content panel -->
     <div class="panel-content">
       <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;">
-        <span style="font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);">Case Study 06</span>
-        <a href="https://inthelabpm.com" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.68rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);text-decoration:none;background:var(--accent-light);padding:0.2rem 0.6rem;border:1px solid rgba(200,98,42,0.2);">
+        <span style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);">Case Study 06</span>
+        <a href="https://inthelabpm.com" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-text);text-decoration:none;background:var(--accent-light);padding:0.2rem 0.6rem;border:1px solid rgba(200,98,42,0.2);">
           In the Lab PM Bootcamp
         </a>
       </div>
       <h3 style="font-family:var(--serif);font-size:2.2rem;color:var(--ink);line-height:1.15;margin-bottom:0.5rem;">Rentwise Austin</h3>
       <div><span class="outcome-pill pill-yellow">Designed and built a rent calculator</span></div>
-      <p style="font-size:0.95rem;color:var(--ink-soft);line-height:1.85;margin-bottom:0.75rem;"><strong style="color:var(--ink);font-weight:500;">Problem:</strong> First-time renters may not have a simple way to see what rent fits their budget.</p>
-      <p style="font-size:0.95rem;color:var(--ink-soft);line-height:1.85;margin-bottom:2rem;"><strong style="color:var(--ink);font-weight:500;">Solution:</strong> Rentwise takes income, debts, expenses, and a savings goal and shows three rent options: Conservative, Moderate, and Stretch. The original prototype used Gemini AI. The 2026 working version uses plain math. Delivered as a full PM package: user personas, user stories, epics, PRD, one-pager, GTM strategy, 3-year roadmap, AI prototype, and working calculator.</p>
+      <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);margin-bottom:0.75rem;"><strong style="color:var(--ink);font-weight:500;">Problem:</strong> First-time renters may not have a simple way to see what rent fits their budget.</p>
+      <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);margin-bottom:2rem;"><strong style="color:var(--ink);font-weight:500;">Solution:</strong> Rentwise takes income, debts, expenses, and a savings goal and shows three rent options: Conservative, Moderate, and Stretch. The original prototype used Gemini AI. The 2026 working version uses plain math. Delivered as a full PM package: user personas, user stories, epics, PRD, one-pager, GTM strategy, 3-year roadmap, AI prototype, and working calculator.</p>
 
       <!-- In the Lab context -->
       <div style="padding:0.85rem 1.25rem;background:var(--paper-warm);border:1px solid var(--border);margin-bottom:1.25rem;display:flex;align-items:flex-start;gap:0.75rem;">
-        <span style="font-size:1.1rem;flex-shrink:0;">🏆</span>
-        <p style="font-size:0.82rem;color:var(--ink-soft);line-height:1.7;">Started during the <strong style="color:var(--ink);font-weight:500;">In the Lab PM Bootcamp</strong> — a 13-week program for underrepresented talent, covering discovery, PRDs, Figma, roadmapping, GTM, and a final presentation to a panel of product leaders.</p>
+        <span style="font-size:var(--text-lead);flex-shrink:0;">🏆</span>
+        <p style="font-size:var(--text-small);color:var(--ink-soft);line-height: var(--leading);">Started during the <strong style="color:var(--ink);font-weight:500;">In the Lab PM Bootcamp</strong> — a 13-week program for underrepresented talent, covering discovery, PRDs, Figma, roadmapping, GTM, and a final presentation to a panel of product leaders.</p>
       </div>
       <!-- Personas row -->
-      <p style="font-size:0.72rem;color:var(--ink-soft);margin-bottom:0.5rem;">Fictional personas</p>
+      <p style="font-size:var(--text-small);color:var(--ink-soft);margin-bottom:0.5rem;">Fictional personas</p>
       <div style="display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;">
-        <div style="padding:0.5rem 0.85rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.72rem;color:var(--ink-soft);border-radius:2rem;">🎓 Sarah — Student Renter</div>
-        <div style="padding:0.5rem 0.85rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.72rem;color:var(--ink-soft);border-radius:2rem;">💼 David — Relocating Pro</div>
-        <div style="padding:0.5rem 0.85rem;background:var(--paper-warm);border:1px solid var(--border);font-size:0.72rem;color:var(--ink-soft);border-radius:2rem;">🌱 Mia — Young Professional</div>
+        <div style="padding:0.5rem 0.85rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);border-radius:2rem;">🎓 Sarah — Student Renter</div>
+        <div style="padding:0.5rem 0.85rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);border-radius:2rem;">💼 David — Relocating Pro</div>
+        <div style="padding:0.5rem 0.85rem;background:var(--paper-warm);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);border-radius:2rem;">🌱 Mia — Young Professional</div>
       </div>
 
       <div class="grid-2-cols" style="margin-bottom:2rem;">
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--accent);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.2rem;">Affordability Calculator</p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Three rent tiers from income, debt, expenses &amp; savings goals</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-text);margin-bottom:0.2rem;">Affordability Calculator</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Three rent tiers from income, debt, expenses &amp; savings goals</p>
         </div>
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--border);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Financial Literacy Hub<span style="display:block;color:var(--ink-soft);">Planned, not built</span></p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Articles, videos &amp; interactive tools on budgeting, planning, and key rental terms</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Financial Literacy Hub<span style="display:block;color:var(--ink-soft);">Planned, not built</span></p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Articles, videos &amp; interactive tools on budgeting, planning, and key rental terms</p>
         </div>
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--border);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Neighborhood Search<span style="display:block;color:var(--ink-soft);">Planned, not built</span></p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Living costs, average rents, and amenities by Austin neighborhood</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">Neighborhood Search<span style="display:block;color:var(--ink-soft);">Planned, not built</span></p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Living costs, average rents, and amenities by Austin neighborhood</p>
         </div>
         <div style="padding:0.85rem 1rem;background:var(--paper-warm);border-left:2px solid var(--border);">
-          <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">3-Year Roadmap &amp; GTM</p>
-          <p style="font-size:0.78rem;color:var(--ink-soft);">Phased roadmap from MVP calculator to AI personalization &amp; global expansion</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.2rem;">3-Year Roadmap &amp; GTM</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);">Phased roadmap from MVP calculator to AI personalization &amp; global expansion</p>
         </div>
       </div>
 
@@ -1144,32 +1150,32 @@
       <div class="flex-wrap-metrics" style="padding:1.25rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:2rem;">
         <div>
           <div style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);line-height:1;margin-bottom:0.2rem;">&lt;2s</div>
-          <div style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Response time target</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Response time target</div>
         </div>
         <div>
           <div style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);line-height:1;margin-bottom:0.2rem;">3</div>
-          <div style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">User personas defined</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">User personas defined</div>
         </div>
         <div>
           <div style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);line-height:1;margin-bottom:0.2rem;">4</div>
-          <div style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Epics scoped in PRD</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Epics scoped in PRD</div>
         </div>
       </div>
 
       <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
-        <a href="/portfolio/rentwise-case-study.html" class="case-link" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--ink);padding-bottom:2px;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink)';this.style.borderColor='var(--ink)';">
+        <a href="/portfolio/rentwise-case-study.html" class="case-link" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:var(--text-small);font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--ink);padding-bottom:2px;" onmouseover="this.style.color='var(--accent-text)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink)';this.style.borderColor='var(--ink)';">
           View Case Study
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="/portfolio/rentwise-austin.html" style="position:relative;z-index:20;display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--ink);padding-bottom:2px;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink)';this.style.borderColor='var(--ink)';">
+        <a href="/portfolio/rentwise-austin.html" style="position:relative;z-index:20;display:inline-flex;align-items:center;gap:0.5rem;font-size:var(--text-small);font-weight:500;color:var(--ink);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--ink);padding-bottom:2px;" onmouseover="this.style.color='var(--accent-text)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink)';this.style.borderColor='var(--ink)';">
           Try the Calculator
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="https://docs.google.com/document/d/1j30QBuVqUpZgHSsN9mdDZ6Vf6vWIPsDt9Ube5GzlYGc/edit" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--border);padding-bottom:2px;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--border)';">
+        <a href="https://docs.google.com/document/d/1j30QBuVqUpZgHSsN9mdDZ6Vf6vWIPsDt9Ube5GzlYGc/edit" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:var(--text-small);font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--border);padding-bottom:2px;" onmouseover="this.style.color='var(--accent-text)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--border)';">
           View PRD
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="https://www.figma.com/board/vBKbL5hv93skhGgJWKbvF8/Rentwise--Working-name-" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.82rem;font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--border);padding-bottom:2px;" onmouseover="this.style.color='var(--accent)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--border)';">
+        <a href="https://www.figma.com/board/vBKbL5hv93skhGgJWKbvF8/Rentwise--Working-name-" target="_blank" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:var(--text-small);font-weight:500;color:var(--ink-soft);text-decoration:none;letter-spacing:0.03em;border-bottom:1px solid var(--border);padding-bottom:2px;" onmouseover="this.style.color='var(--accent-text)';this.style.borderColor='var(--accent)';" onmouseout="this.style.color='var(--ink-soft)';this.style.borderColor='var(--border)';">
           View FigJam
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
@@ -1180,43 +1186,43 @@
       <div style="position:absolute;top:-80px;left:-80px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(59,130,246,0.15);"></div>
       <div style="position:absolute;bottom:-40px;right:3rem;width:140px;height:140px;border-radius:50%;border:1px solid rgba(59,130,246,0.25);"></div>
       <div style="position:relative;z-index:1;">
-        <div style="display:inline-flex;align-items:center;gap:0.4rem;font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#1d4ed8;">
+        <div style="display:inline-flex;align-items:center;gap:0.4rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#1d4ed8;">
           <span style="width:6px;height:6px;border-radius:50%;background:#1d4ed8;display:inline-block;"></span>
           Rent Calculator · Austin, TX
         </div>
       </div>
       <div style="font-size:5rem;line-height:1;position:relative;z-index:1;">🏠</div>
       <div style="position:relative;z-index:1;">
-        <p style="font-size:0.68rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem;">Sample at $4,000 a month take-home</p>
+        <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.75rem;">Sample at $4,000 a month take-home</p>
         <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.5rem;">
           <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.85rem;background:var(--paper);border:1px solid #86efac;border-radius:0.5rem;">
             <div>
-              <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#15803d;display:block;">Conservative</span>
-              <span style="font-size:0.6rem;color:var(--ink-muted);">30% of take-home</span>
+              <span style="font-size:var(--text-label);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#15803d;display:block;">Conservative</span>
+              <span style="font-size:var(--text-small);color:var(--ink-muted);">30% of take-home</span>
             </div>
-            <span style="font-size:0.9rem;font-weight:900;color:var(--ink);">$1,200/mo</span>
+            <span style="font-size:var(--text-card);font-weight:900;color:var(--ink);">$1,200/mo</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.85rem;background:var(--paper);border:1px solid #fdba74;border-radius:0.5rem;">
             <div>
-              <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#c2410c;display:block;">Moderate</span>
-              <span style="font-size:0.6rem;color:var(--ink-muted);">35% of take-home</span>
+              <span style="font-size:var(--text-label);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#c2410c;display:block;">Moderate</span>
+              <span style="font-size:var(--text-small);color:var(--ink-muted);">35% of take-home</span>
             </div>
-            <span style="font-size:0.9rem;font-weight:900;color:var(--ink);">$1,400/mo</span>
+            <span style="font-size:var(--text-card);font-weight:900;color:var(--ink);">$1,400/mo</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.85rem;background:var(--paper);border:1px solid #fca5a5;border-radius:0.5rem;">
             <div>
-              <span style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#b91c1c;display:block;">Stretch</span>
-              <span style="font-size:0.6rem;color:var(--ink-muted);">40% of take-home</span>
+              <span style="font-size:var(--text-label);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#b91c1c;display:block;">Stretch</span>
+              <span style="font-size:var(--text-small);color:var(--ink-muted);">40% of take-home</span>
             </div>
-            <span style="font-size:0.9rem;font-weight:900;color:var(--ink);">$1,600/mo</span>
+            <span style="font-size:var(--text-card);font-weight:900;color:var(--ink);">$1,600/mo</span>
           </div>
         </div>
-        <p style="font-size:0.72rem;color:var(--ink-soft);margin-bottom:0.5rem;">Original prototype</p>
+        <p style="font-size:var(--text-small);color:var(--ink-soft);margin-bottom:0.5rem;">Original prototype</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">React + TypeScript</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">Google Gemini</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">Vite</span>
-          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:0.68rem;color:var(--ink-soft);letter-spacing:0.04em;">FigJam User Flow</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">React + TypeScript</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">Google Gemini</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">Vite</span>
+          <span style="padding:0.3rem 0.75rem;background:var(--paper);border:1px solid var(--border);font-size:var(--text-small);color:var(--ink-soft);letter-spacing:0.04em;">FigJam User Flow</span>
         </div>
       </div>
     </div>
@@ -1272,7 +1278,7 @@
     </div>
   </div>
   <div class="reveal">
-    <p style="font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:1rem;">Tools I use</p>
+    <p style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:1rem;">Tools I use</p>
     <div class="tools-row">
       <span class="tool-tag">Figma</span>
       <span class="tool-tag">Notion</span>

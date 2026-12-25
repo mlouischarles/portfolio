@@ -6,13 +6,13 @@
   <title>Travel Access — Case Study | Marc Louis-Charles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="text.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --ink: #111110;
       --ink-soft: #55554e;
-      --ink-muted: #99998f;
       --paper: #fafaf8;
       --paper-warm: #f3f2ee;
       --accent: #0a7c5c;
@@ -29,7 +29,7 @@
       font-family: var(--sans);
       background: var(--paper);
       color: var(--ink);
-      font-size: 16px;
+      font-size: var(--text-body);
       line-height: 1.6;
       font-weight: 300;
       overflow-x: hidden;
@@ -74,7 +74,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.8rem;
+      font-size: var(--text-label);
       font-weight: 400;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -87,7 +87,7 @@
     /* STICKY SIDEBAR NAV */
     .page-layout {
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 13.75rem minmax(0, 1fr);
       min-height: 100vh;
       padding-top: 68px;
     }
@@ -105,7 +105,7 @@
     }
 
     .sidebar-label {
-      font-size: 0.65rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -115,7 +115,7 @@
     }
 
     .sidebar a {
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       color: var(--ink-muted);
       text-decoration: none;
       padding: 0.4rem 0.75rem;
@@ -171,21 +171,21 @@
       animation: fadeUp 0.6s 0.1s ease both;
     }
     .hero-tag {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #10cc97;
       background: rgba(10,124,92,0.15);
       border: 1px solid rgba(10,124,92,0.3);
       padding: 0.25rem 0.75rem;
     }
     .hero-tag-plain {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+      color: var(--on-dark-muted);
     }
 
     .case-hero h1 {
@@ -198,13 +198,13 @@
       z-index: 1;
       animation: fadeUp 0.6s 0.2s ease both;
     }
-    .case-hero h1 em { font-style: italic; color: rgba(255,255,255,0.5); }
+    .case-hero h1 em { font-style: italic; color: var(--on-dark-muted); }
 
     .case-hero p.hero-desc {
-      font-size: 1rem;
+      font-size: var(--text-body);
       color: rgba(255,255,255,0.6);
-      max-width: 55ch;
-      line-height: 1.8;
+      max-width: var(--measure);
+      line-height: var(--leading);
       position: relative;
       z-index: 1;
       animation: fadeUp 0.6s 0.3s ease both;
@@ -229,8 +229,8 @@
       margin-bottom: 0.2rem;
     }
     .hero-stat-label {
-      font-size: 0.68rem;
-      color: rgba(255,255,255,0.35);
+      font-size: var(--text-label);
+      color: var(--on-dark-muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -249,7 +249,7 @@
       margin-bottom: 2.5rem;
     }
     .eyebrow-num {
-      font-size: 0.65rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -263,10 +263,10 @@
     }
 
     .prose {
-      font-size: 1rem;
+      font-size: var(--text-body);
       color: var(--ink-soft);
-      line-height: 1.9;
-      max-width: 68ch;
+      line-height: var(--leading);
+      max-width: var(--measure);
     }
     .prose strong { color: var(--ink); font-weight: 500; }
     .prose + .prose { margin-top: 1.25rem; }
@@ -274,7 +274,7 @@
     /* OVERVIEW GRID */
     .overview-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
       gap: 5rem;
       align-items: start;
     }
@@ -287,21 +287,21 @@
     }
     .meta-item:hover { border-left-color: var(--accent); }
     .meta-item h4 {
-      font-size: 0.65rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 0.35rem;
     }
-    .meta-item p { font-size: 0.88rem; color: var(--ink-soft); }
+    .meta-item p { font-size: var(--text-card); color: var(--ink-soft); }
 
     /* PROBLEM */
     .problem-section { background: var(--paper-warm); }
 
     .problem-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 2px;
       background: var(--border);
       margin-top: 3rem;
@@ -313,24 +313,24 @@
     .problem-card .num {
       font-family: var(--serif);
       font-size: 3rem;
-      color: var(--border);
+      color: var(--ink-muted);
       line-height: 1;
       margin-bottom: 1rem;
     }
     .problem-card h3 {
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink);
       margin-bottom: 0.75rem;
     }
-    .problem-card p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+    .problem-card p { font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
 
     /* RESEARCH */
     .research-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 3rem;
       margin-top: 3rem;
     }
@@ -343,13 +343,13 @@
     .quote-block p {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1rem;
+      font-size: var(--text-body);
       color: var(--ink);
       line-height: 1.6;
       margin-bottom: 0.5rem;
     }
     .quote-block cite {
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -358,7 +358,7 @@
 
     .research-stats {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2px;
       background: var(--border);
       margin-top: 3rem;
@@ -375,7 +375,7 @@
       margin-bottom: 0.35rem;
     }
     .research-stat .label {
-      font-size: 0.72rem;
+      font-size: var(--text-label);
       color: var(--ink-muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -384,12 +384,12 @@
     /* AFFINITY MAP */
     .affinity-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2rem;
       margin-top: 3rem;
     }
     .affinity-col h4 {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -403,7 +403,7 @@
     }
     .sticky {
       padding: 0.5rem 0.85rem;
-      font-size: 0.78rem;
+      font-size: var(--text-small);
       color: var(--ink);
       border-radius: 2px;
       line-height: 1.4;
@@ -431,11 +431,11 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: #dc2626;
+      color: #c72020;
       background: #fee2e2;
       border: 1px solid #fca5a5;
       padding: 0.25rem 0.75rem;
@@ -447,7 +447,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -472,7 +472,7 @@
 
     .before-after {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2px;
       background: var(--border);
     }
@@ -481,7 +481,7 @@
       padding: 2rem;
     }
     .ba-label {
-      font-size: 0.65rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -500,9 +500,9 @@
       background: currentColor;
     }
     .ba-content {
-      font-size: 0.88rem;
+      font-size: var(--text-card);
       color: var(--ink-soft);
-      line-height: 1.75;
+      line-height: var(--leading);
     }
     .ba-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
     .ba-content li { display: flex; align-items: flex-start; gap: 0.5rem; }
@@ -510,14 +510,14 @@
       content: '→';
       color: var(--accent);
       flex-shrink: 0;
-      font-size: 0.8rem;
+      font-size: var(--text-small);
       margin-top: 0.1rem;
     }
 
     /* MOCKUP FRAMES */
     .mockup-comparison {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 2rem;
       margin-top: 2rem;
     }
@@ -530,7 +530,7 @@
     .mockup-frame-header {
       background: var(--paper-warm);
       padding: 0.5rem 1rem;
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -539,7 +539,7 @@
       align-items: center;
       gap: 0.5rem;
     }
-    .mockup-frame-header.before-h { color: #dc2626; }
+    .mockup-frame-header.before-h { color: #c72020; }
     .mockup-frame-header.after-h { color: var(--accent); }
     .mockup-screen {
       padding: 1.5rem;
@@ -555,7 +555,7 @@
       border: 1px solid #e2e8f0;
       border-radius: 0.75rem;
       overflow: hidden;
-      font-size: 0.7rem;
+      font-size: var(--text-small);
     }
     .phone-nav {
       display: flex;
@@ -568,19 +568,19 @@
     .phone-logo {
       font-weight: 700;
       color: #0a7c5c;
-      font-size: 0.65rem;
+      font-size: var(--text-small);
     }
     .phone-icon {
-      width: 20px; height: 20px;
+      width: 2.25rem; height: 2.25rem;
       border-radius: 50%;
       background: #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.6rem;
+      font-size: var(--text-small);
     }
     .phone-sign-in {
-      font-size: 0.65rem;
+      font-size: var(--text-small);
       font-weight: 600;
       color: #0a7c5c;
     }
@@ -590,8 +590,8 @@
       border: 1px solid #e2e8f0;
       border-radius: 0.5rem;
       padding: 0.4rem 0.6rem;
-      font-size: 0.6rem;
-      color: #94a3b8;
+      font-size: var(--text-small);
+      color: #475569;
       margin-bottom: 0.5rem;
       display: flex;
       align-items: center;
@@ -602,23 +602,23 @@
       border: 1px solid #e2e8f0;
       border-radius: 0.5rem;
       padding: 0.4rem 0.6rem;
-      font-size: 0.6rem;
+      font-size: var(--text-small);
       display: flex;
       justify-content: space-between;
       margin-bottom: 0.5rem;
     }
     .phone-cards {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 0.4rem;
     }
     .phone-card {
       border-radius: 0.5rem;
-      height: 60px;
+      min-height: 4.5rem;
       display: flex;
       align-items: flex-end;
       padding: 0.4rem;
-      font-size: 0.55rem;
+      font-size: var(--text-small);
       color: white;
       font-weight: 600;
       position: relative;
@@ -627,24 +627,24 @@
     .phone-card.seoul { background: linear-gradient(135deg, #1e3a5f 0%, #2d6a9f 100%); }
     .phone-card.london { background: linear-gradient(135deg, #4a1942 0%, #8b5e8b 100%); }
     .phone-card.nyc { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
-    .phone-card.empty { background: #f8fafc; border: 2px dashed #e2e8f0; align-items: center; justify-content: center; color: #94a3b8; font-size: 1rem; }
+    .phone-card.empty { background: #f8fafc; border: 2px dashed #e2e8f0; align-items: center; justify-content: center; color: #475569; font-size: var(--text-body); }
     .heart-icon {
       position: absolute;
       top: 4px; right: 4px;
-      width: 14px; height: 14px;
+      width: 1.4rem; height: 1.4rem;
       background: #0a7c5c;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.5rem;
+      font-size: var(--text-small);
       color: white;
     }
 
     /* SOLUTION */
     .solution-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 2px;
       background: var(--border);
       margin-top: 3rem;
@@ -660,23 +660,23 @@
       margin-bottom: 1rem;
     }
     .solution-card h3 {
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink);
       margin-bottom: 0.5rem;
     }
-    .solution-card p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+    .solution-card p { font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
 
     /* IMPACT */
     .impact-section { background: #0d2b22; }
-    .impact-section .eyebrow-num { color: rgba(10,124,92,0.8); }
+    .impact-section .eyebrow-num { color: #0ead80; }
     .impact-section .eyebrow-title { color: white; }
 
     .impact-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11.5rem, (100% - 4rem) / 4)), 1fr));
       gap: 2px;
       background: rgba(255,255,255,0.05);
       margin-top: 3rem;
@@ -694,8 +694,8 @@
       margin-bottom: 0.35rem;
     }
     .impact-label {
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.4);
+      font-size: var(--text-label);
+      color: var(--on-dark-muted);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -707,25 +707,25 @@
       border: 1px solid rgba(255,255,255,0.06);
     }
     .impact-learnings h4 {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(10,124,92,0.8);
+      color: #0ead80;
       margin-bottom: 1.25rem;
     }
     .impact-learnings p {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 1.1rem;
+      font-size: var(--text-lead);
       color: rgba(255,255,255,0.75);
-      line-height: 1.7;
+      line-height: var(--leading);
     }
 
     /* REFLECTION */
     .reflection-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 3rem;
       margin-top: 3rem;
     }
@@ -736,14 +736,14 @@
     }
     .reflection-card.highlight { border-left-color: var(--accent); }
     .reflection-card h4 {
-      font-size: 0.68rem;
+      font-size: var(--text-label);
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 0.75rem;
     }
-    .reflection-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
+    .reflection-card p { font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
 
     /* FOOTER CTA */
     .case-footer {
@@ -760,8 +760,8 @@
       color: var(--ink);
       margin-bottom: 0.5rem;
     }
-    .footer-text p { font-size: 0.88rem; color: var(--ink-soft); }
-    .footer-links { display: flex; gap: 1rem; }
+    .footer-text p { font-size: var(--text-card); color: var(--ink-soft); }
+    .footer-links { flex-wrap: wrap; display: flex; gap: 1rem; }
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -770,7 +770,7 @@
       color: var(--paper);
       text-decoration: none;
       padding: 0.85rem 1.75rem;
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 500;
       letter-spacing: 0.04em;
       transition: background 0.2s, transform 0.2s;
@@ -782,7 +782,7 @@
       gap: 0.5rem;
       color: var(--ink-soft);
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: var(--text-small);
       font-weight: 400;
       letter-spacing: 0.04em;
       padding: 0.85rem 1.75rem;
@@ -791,14 +791,17 @@
     }
     .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
 
-    @media (max-width: 900px) {
+    .persona-split { grid-template-columns: 17.5rem minmax(0, 1fr); }
+
+    @media (max-width: 56.25em) {
       nav { padding: 1rem 1.5rem; }
-      .page-layout { grid-template-columns: 1fr; }
+      .page-layout { grid-template-columns: minmax(0, 1fr); }
       .sidebar { display: none; }
+      .research-stat { padding: 1.25rem 1rem; }
       .case-hero, .case-section, .case-footer { padding: 3rem 1.5rem; }
       .overview-grid, .research-grid, .problem-grid,
       .solution-grid, .impact-grid, .reflection-grid,
-      .before-after, .mockup-comparison, .affinity-grid { grid-template-columns: 1fr; }
+      .before-after, .mockup-comparison, .persona-split, .affinity-grid { grid-template-columns: minmax(0, 1fr); }
       .hero-stats-row { flex-wrap: wrap; gap: 1.5rem; }
       .case-footer { flex-direction: column; gap: 2rem; align-items: flex-start; }
     }
@@ -884,20 +887,20 @@
     <section class="case-section" style="padding-top:2rem;padding-bottom:2rem;background:var(--paper-warm);border-bottom:1px solid var(--border);">
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:2rem;">
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Problem</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Travelers struggle to keep track of flight searches, lodging, and packing lists across multiple apps.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Problem</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Travelers struggle to keep track of flight searches, lodging, and packing lists across multiple apps.</p>
         </div>
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">My Role</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Product Manager (Lead) for an 11-person cross-functional team.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">My Role</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Product Manager (Lead) for an 11-person cross-functional team.</p>
         </div>
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Stage</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Shipped MVP (8-week bootcamp timeline).</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Stage</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Shipped MVP (8-week bootcamp timeline).</p>
         </div>
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Key Outcome</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Successfully launched a live React/Rails travel app.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Key Outcome</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Successfully launched a live React/Rails travel app.</p>
         </div>
       </div>
     </section>
@@ -967,40 +970,40 @@
       <div style="margin-top:3rem;" class="reveal">
         <h3 style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin-bottom:0.5rem;">Market Opportunity</h3>
         <p class="prose" style="margin-bottom:2rem;">The travel app industry represents a massive and growing opportunity — with 700M people expected to book online by 2023 and 70% doing their research on a smartphone.</p>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 4rem) / 3)), 1fr));gap:2px;background:var(--border);">
           <div style="background:#0d2b22;padding:2rem;text-align:center;">
-            <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">TAM — Travel App Industry</p>
+            <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--on-dark-muted);margin-bottom:0.5rem;">TAM — Travel App Industry</p>
             <p style="font-family:var(--serif);font-size:2.5rem;color:#4ade80;line-height:1;margin-bottom:0.25rem;">$1T</p>
-            <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Total Addressable Market</p>
+            <p style="font-size:var(--text-small);color:var(--on-dark-muted);">Total Addressable Market</p>
           </div>
           <div style="background:#0f3d2c;padding:2rem;text-align:center;">
-            <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">SAM — US, UK, Africa, Middle East</p>
+            <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--on-dark-muted);margin-bottom:0.5rem;">SAM — US, UK, Africa, Middle East</p>
             <p style="font-family:var(--serif);font-size:2.5rem;color:#4ade80;line-height:1;margin-bottom:0.25rem;">$850M</p>
-            <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Serviceable Addressable Market</p>
+            <p style="font-size:var(--text-small);color:var(--on-dark-muted);">Serviceable Addressable Market</p>
           </div>
           <div style="background:#0a7c5c;padding:2rem;text-align:center;">
-            <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.5rem;">SOM — Capturable Short-term</p>
+            <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#fff;margin-bottom:0.5rem;">SOM — Capturable Short-term</p>
             <p style="font-family:var(--serif);font-size:2.5rem;color:#fff;line-height:1;margin-bottom:0.25rem;">$350M</p>
-            <p style="font-size:0.72rem;color:rgba(255,255,255,0.6);">Serviceable Obtainable Market</p>
+            <p style="font-size:var(--text-small);color:#fff;">Serviceable Obtainable Market</p>
           </div>
         </div>
         <!-- Market facts -->
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-top:2px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, max(8.5rem, (100% - 4rem) / 4)), 1fr));gap:2px;background:var(--border);margin-top:2px;">
           <div style="background:var(--paper);padding:1.5rem;">
             <p style="font-family:var(--serif);font-size:1.75rem;color:var(--ink);line-height:1;margin-bottom:0.25rem;">700M</p>
-            <p style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Online bookings by 2023</p>
+            <p style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Online bookings by 2023</p>
           </div>
           <div style="background:var(--paper);padding:1.5rem;">
             <p style="font-family:var(--serif);font-size:1.75rem;color:var(--ink);line-height:1;margin-bottom:0.25rem;">82%</p>
-            <p style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Bookings with no human interaction</p>
+            <p style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Bookings with no human interaction</p>
           </div>
           <div style="background:var(--paper);padding:1.5rem;">
             <p style="font-family:var(--serif);font-size:1.75rem;color:var(--ink);line-height:1;margin-bottom:0.25rem;">148M</p>
-            <p style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Travel bookings made annually</p>
+            <p style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Travel bookings made annually</p>
           </div>
           <div style="background:var(--paper);padding:1.5rem;">
             <p style="font-family:var(--serif);font-size:1.75rem;color:var(--ink);line-height:1;margin-bottom:0.25rem;">70%</p>
-            <p style="font-size:0.68rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Research done on smartphone</p>
+            <p style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Research done on smartphone</p>
           </div>
         </div>
       </div>
@@ -1036,24 +1039,24 @@
       <!-- User Persona -->
       <div style="margin-top:4rem;" class="reveal">
         <h3 style="font-family:var(--serif);font-size:1.5rem;color:var(--ink);margin-bottom:1.5rem;">User Persona</h3>
-        <div style="display:grid;grid-template-columns:280px 1fr;gap:2px;background:var(--border);">
+        <div class="persona-split" style="display:grid;gap:2px;background:var(--border);">
           <div style="background:var(--accent-light);padding:2.5rem;border-left:3px solid var(--accent);">
-            <div style="width:60px;height:60px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;margin-bottom:1.25rem;">👩</div>
-            <p style="font-family:var(--serif);font-style:italic;font-size:0.9rem;color:var(--ink-soft);margin-bottom:1.25rem;">"Convenience is the most important these days"</p>
-            <h4 style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;">Demographics</h4>
-            <p style="font-size:0.82rem;color:var(--ink-soft);line-height:1.8;"><strong style="color:var(--ink);font-weight:500;">Michelle Smith</strong><br>Age: 28<br>Location: New York City<br>Occupation: Financial Analyst</p>
+            <div style="width:4.5rem;height:4.5rem;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.5rem;margin-bottom:1.25rem;">👩</div>
+            <p style="font-family:var(--serif);font-style:italic;font-size:var(--text-card);color:var(--ink-soft);margin-bottom:1.25rem;">"Convenience is the most important these days"</p>
+            <h4 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;">Demographics</h4>
+            <p style="font-size:var(--text-small);color:var(--ink-soft);line-height: var(--leading);"><strong style="color:var(--ink);font-weight:500;">Michelle Smith</strong><br>Age: 28<br>Location: New York City<br>Occupation: Financial Analyst</p>
           </div>
           <div style="background:var(--paper);padding:2.5rem;display:grid;grid-template-rows:auto auto;gap:2rem;">
             <div>
-              <h4 style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;">About</h4>
-              <p style="font-size:0.9rem;color:var(--ink-soft);line-height:1.75;">Michelle is an avid traveler and enjoys looking for her next trip. She likes to ensure she is prepared before her travels with researching the destination and the spots she can go to.</p>
+              <h4 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;">About</h4>
+              <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">Michelle is an avid traveler and enjoys looking for her next trip. She likes to ensure she is prepared before her travels with researching the destination and the spots she can go to.</p>
             </div>
             <div>
-              <h4 style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;">Needs & Goals</h4>
+              <h4 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem;">Needs & Goals</h4>
               <div style="display:flex;flex-direction:column;gap:0.5rem;">
-                <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;color:var(--ink-soft);"><span style="color:var(--accent);flex-shrink:0;">→</span>To have all her travel info in one place</div>
-                <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;color:var(--ink-soft);"><span style="color:var(--accent);flex-shrink:0;">→</span>Having everything she needs packed before departure</div>
-                <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.88rem;color:var(--ink-soft);"><span style="color:var(--accent);flex-shrink:0;">→</span>Get recommendations of places to go at her destination</div>
+                <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:var(--text-card);color:var(--ink-soft);"><span style="color:var(--accent);flex-shrink:0;">→</span>To have all her travel info in one place</div>
+                <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:var(--text-card);color:var(--ink-soft);"><span style="color:var(--accent);flex-shrink:0;">→</span>Having everything she needs packed before departure</div>
+                <div style="display:flex;align-items:flex-start;gap:0.5rem;font-size:var(--text-card);color:var(--ink-soft);"><span style="color:var(--accent);flex-shrink:0;">→</span>Get recommendations of places to go at her destination</div>
               </div>
             </div>
           </div>
@@ -1163,7 +1166,7 @@
                   <span class="phone-logo">✈ TRAVEL ACCESS</span>
                   <div class="phone-icon">👤</div>
                 </div>
-                <div class="phone-body" style="font-size:0.65rem;color:#94a3b8;padding:1rem;text-align:center;">Profile icon — no login state signal</div>
+                <div class="phone-body" style="font-size:var(--text-small);color:#475569;padding:1rem;text-align:center;">Profile icon — no login state signal</div>
               </div>
             </div>
           </div>
@@ -1175,7 +1178,7 @@
                   <span class="phone-logo">✈ TRAVEL ACCESS</span>
                   <span class="phone-sign-in">Sign In</span>
                 </div>
-                <div class="phone-body" style="font-size:0.65rem;color:#0a7c5c;padding:1rem;text-align:center;">Clear "Sign In" CTA — no ambiguity</div>
+                <div class="phone-body" style="font-size:var(--text-small);color:#0a7c5c;padding:1rem;text-align:center;">Clear "Sign In" CTA — no ambiguity</div>
               </div>
             </div>
           </div>
@@ -1270,7 +1273,7 @@
               <div class="phone-ui">
                 <div class="phone-nav">
                   <span class="phone-logo">✈ TRAVEL ACCESS</span>
-                  <div class="phone-icon" style="background:#0a7c5c;color:white;font-size:0.55rem;">MLC</div>
+                  <div class="phone-icon" style="background:#0a7c5c;color:white;font-size:var(--text-small);">MLC</div>
                 </div>
                 <div class="phone-body">
                   <div class="phone-dropdown">My Checklists <span>▼</span></div>
@@ -1295,51 +1298,51 @@
         <h2 class="eyebrow-title">Wireframes</h2>
       </div>
       <p class="prose reveal">Before building, we wireframed the core screens to validate the user flow and information architecture with the team. Three key screens formed the MVP: the dashboard (flight search), the travel prep grid (checklist selection), and the checklist detail view.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;" class="reveal">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 4rem) / 3)), 1fr));gap:2rem;margin-top:3rem;" class="reveal">
         <div style="background:var(--paper);border:1px solid var(--border);padding:1.5rem;">
-          <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Screen 1 — Dashboard</p>
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:0.7rem;color:#64748b;">
-            <div style="font-weight:700;color:#0a7c5c;margin-bottom:0.5rem;font-size:0.65rem;">✈ TravelAccess</div>
-            <div style="display:flex;gap:1rem;border-bottom:1px solid #e2e8f0;padding-bottom:0.5rem;margin-bottom:0.5rem;font-size:0.6rem;">
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Screen 1 — Dashboard</p>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:var(--text-small);color:#475569;">
+            <div style="font-weight:700;color:#0a7c5c;margin-bottom:0.5rem;font-size:var(--text-small);">✈ TravelAccess</div>
+            <div style="display:flex;gap:1rem;border-bottom:1px solid #e2e8f0;padding-bottom:0.5rem;margin-bottom:0.5rem;font-size:var(--text-small);">
               <span style="font-weight:700;color:#0a7c5c;border-bottom:2px solid #0a7c5c;">Flights</span>
               <span>Stay</span><span>Bundles</span>
             </div>
-            <div style="display:flex;gap:0.5rem;margin-bottom:0.25rem;font-size:0.6rem;">
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.25rem;font-size:var(--text-small);">
               <span>One Way</span><span style="font-weight:700;">Round-trip</span>
             </div>
-            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;margin-bottom:0.25rem;font-size:0.6rem;color:#94a3b8;">📍 Leaving from</div>
-            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;margin-bottom:0.5rem;font-size:0.6rem;color:#94a3b8;">📍 Going to</div>
-            <div style="background:#0a7c5c;color:white;text-align:center;border-radius:0.25rem;padding:0.3rem;font-size:0.6rem;font-weight:700;">Search</div>
+            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;margin-bottom:0.25rem;font-size:var(--text-small);color:#475569;">📍 Leaving from</div>
+            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;margin-bottom:0.5rem;font-size:var(--text-small);color:#475569;">📍 Going to</div>
+            <div style="background:#0a7c5c;color:white;text-align:center;border-radius:0.25rem;padding:0.3rem;font-size:var(--text-small);font-weight:700;">Search</div>
           </div>
-          <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Dashboard allows users to search and view travel info with flights, stays, and bundles.</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Dashboard allows users to search and view travel info with flights, stays, and bundles.</p>
         </div>
         <div style="background:var(--paper);border:1px solid var(--border);padding:1.5rem;">
-          <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Screen 2 — Travel Prep Grid</p>
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Screen 2 — Travel Prep Grid</p>
           <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;">
-            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;margin-bottom:0.75rem;font-size:0.6rem;color:#94a3b8;display:flex;align-items:center;gap:0.25rem;">🔍 Search</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;">
-              <div style="background:#e2e8f0;border-radius:0.25rem;height:45px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:#94a3b8;border:2px dashed #cbd5e1;">Blank</div>
-              <div style="background:#1e3a5f;border-radius:0.25rem;height:45px;display:flex;align-items:flex-end;padding:0.25rem;font-size:0.55rem;color:white;font-weight:600;">Seoul</div>
-              <div style="background:#4a1942;border-radius:0.25rem;height:45px;display:flex;align-items:flex-end;padding:0.25rem;font-size:0.55rem;color:white;font-weight:600;">London</div>
-              <div style="background:#1a1a2e;border-radius:0.25rem;height:45px;display:flex;align-items:flex-end;padding:0.25rem;font-size:0.55rem;color:white;font-weight:600;">NYC</div>
+            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;margin-bottom:0.75rem;font-size:var(--text-small);color:#475569;display:flex;align-items:center;gap:0.25rem;">🔍 Search</div>
+            <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.4rem;">
+              <div style="background:#e2e8f0;border-radius:0.25rem;min-height:3.5rem;display:flex;align-items:center;justify-content:center;font-size:var(--text-small);color:#475569;border:2px dashed #cbd5e1;">Blank</div>
+              <div style="background:#1e3a5f;border-radius:0.25rem;min-height:3.5rem;display:flex;align-items:flex-end;padding:0.25rem;font-size:var(--text-small);color:white;font-weight:600;">Seoul</div>
+              <div style="background:#4a1942;border-radius:0.25rem;min-height:3.5rem;display:flex;align-items:flex-end;padding:0.25rem;font-size:var(--text-small);color:white;font-weight:600;">London</div>
+              <div style="background:#1a1a2e;border-radius:0.25rem;min-height:3.5rem;display:flex;align-items:flex-end;padding:0.25rem;font-size:var(--text-small);color:white;font-weight:600;">NYC</div>
             </div>
           </div>
-          <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Different destination templates to choose from — blank or pre-built by location.</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Different destination templates to choose from — blank or pre-built by location.</p>
         </div>
         <div style="background:var(--paper);border:1px solid var(--border);padding:1.5rem;">
-          <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Screen 3 — Checklist Detail</p>
-          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:0.6rem;">
+          <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Screen 3 — Checklist Detail</p>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:var(--text-small);">
             <div style="font-weight:700;margin-bottom:0.5rem;color:#0a7c5c;">Seoul, South Korea</div>
-            <div style="font-size:0.55rem;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:0.25rem;">Clothes</div>
+            <div style="font-size:var(--text-label);font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:0.25rem;">Clothes</div>
             <div style="display:flex;flex-direction:column;gap:0.15rem;margin-bottom:0.5rem;">
               <div style="display:flex;align-items:center;gap:0.25rem;"><span style="width:8px;height:8px;border:1px solid #cbd5e1;border-radius:1px;display:inline-block;"></span>Shirts</div>
               <div style="display:flex;align-items:center;gap:0.25rem;"><span style="width:8px;height:8px;border:1px solid #cbd5e1;border-radius:1px;display:inline-block;"></span>Jacket</div>
               <div style="display:flex;align-items:center;gap:0.25rem;"><span style="width:8px;height:8px;border:1px solid #cbd5e1;border-radius:1px;display:inline-block;"></span>Jeans</div>
             </div>
-            <div style="font-size:0.55rem;font-weight:700;color:#64748b;text-transform:uppercase;margin-bottom:0.25rem;">Guide</div>
-            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;font-size:0.55rem;color:#64748b;">Tips on traveling in Seoul...</div>
+            <div style="font-size:var(--text-label);font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:0.25rem;">Guide</div>
+            <div style="background:#f1f5f9;border-radius:0.25rem;padding:0.3rem;font-size:var(--text-small);color:#475569;">Tips on traveling in Seoul...</div>
           </div>
-          <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Destination-specific checklist with clothes, accessories categories + local travel guides.</p>
+          <p style="font-size:var(--text-small);color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Destination-specific checklist with clothes, accessories categories + local travel guides.</p>
         </div>
       </div>
     </section>
@@ -1371,19 +1374,19 @@
 
       <!-- North Star & Metrics -->
       <div style="margin-top:3rem;padding:2.5rem;background:var(--paper-warm);border:1px solid var(--border);" class="reveal">
-        <h4 style="font-size:0.68rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">Success Metrics</h4>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
+        <h4 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;">Success Metrics</h4>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 4rem) / 3)), 1fr));gap:2rem;">
           <div>
-            <p style="font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">North Star</p>
-            <p style="font-size:0.9rem;color:var(--ink);">Recurring usage of the checklist feature</p>
+            <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">North Star</p>
+            <p style="font-size:var(--text-card);color:var(--ink);">Recurring usage of the checklist feature</p>
           </div>
           <div>
-            <p style="font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Leading Indicators</p>
-            <p style="font-size:0.9rem;color:var(--ink);">User sign-ups · Daily app launches · DAU</p>
+            <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Leading Indicators</p>
+            <p style="font-size:var(--text-card);color:var(--ink);">User sign-ups · Daily app launches · DAU</p>
           </div>
           <div>
-            <p style="font-size:0.72rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Lagging Indicators</p>
-            <p style="font-size:0.9rem;color:var(--ink);">User retention · Most searched items · Referral rate</p>
+            <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.35rem;">Lagging Indicators</p>
+            <p style="font-size:var(--text-card);color:var(--ink);">User retention · Most searched items · Referral rate</p>
           </div>
         </div>
       </div>
@@ -1426,36 +1429,36 @@
         <h2 class="eyebrow-title">Future Roadmap</h2>
       </div>
       <p class="prose reveal">With the MVP checklist feature shipped, the team identified a clear product backlog for future iterations — expanding Travel Access from a trip prep tool into a full travel companion.</p>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);margin-top:3rem;" class="reveal">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, max(14rem, (100% - 4rem) / 3)), 1fr));gap:2px;background:var(--border);margin-top:3rem;" class="reveal">
         <div style="background:var(--paper);padding:2rem;">
           <div style="font-size:1.5rem;margin-bottom:1rem;">✈️</div>
-          <h3 style="font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Flight Research</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;">In-app flight search so users can research and compare fares without leaving the platform.</p>
+          <h3 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Flight Research</h3>
+          <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">In-app flight search so users can research and compare fares without leaving the platform.</p>
         </div>
         <div style="background:var(--paper);padding:2rem;">
           <div style="font-size:1.5rem;margin-bottom:1rem;">🌤️</div>
-          <h3 style="font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Weather Lookup</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;">Destination weather so users can pack appropriately and plan activities around conditions.</p>
+          <h3 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Weather Lookup</h3>
+          <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">Destination weather so users can pack appropriately and plan activities around conditions.</p>
         </div>
         <div style="background:var(--paper);padding:2rem;">
           <div style="font-size:1.5rem;margin-bottom:1rem;">💱</div>
-          <h3 style="font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Currency Converter</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;">In-app currency conversion for budgeting and spending awareness while traveling internationally.</p>
+          <h3 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Currency Converter</h3>
+          <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">In-app currency conversion for budgeting and spending awareness while traveling internationally.</p>
         </div>
         <div style="background:var(--paper);padding:2rem;">
           <div style="font-size:1.5rem;margin-bottom:1rem;">📍</div>
-          <h3 style="font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Geo-Tracking Services</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;">Location-aware features to surface nearby recommendations and services in real time.</p>
+          <h3 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Geo-Tracking Services</h3>
+          <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">Location-aware features to surface nearby recommendations and services in real time.</p>
         </div>
         <div style="background:var(--paper);padding:2rem;">
           <div style="font-size:1.5rem;margin-bottom:1rem;">🌐</div>
-          <h3 style="font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">In-App Translator</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;">Language translation to help users navigate foreign countries with confidence.</p>
+          <h3 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">In-App Translator</h3>
+          <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">Language translation to help users navigate foreign countries with confidence.</p>
         </div>
         <div style="background:var(--paper);padding:2rem;">
           <div style="font-size:1.5rem;margin-bottom:1rem;">🚗</div>
-          <h3 style="font-size:0.8rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Transport Integration</h3>
-          <p style="font-size:0.85rem;color:var(--ink-soft);line-height:1.7;">Uber-like app service integration and location-based emergency services for safety on the road.</p>
+          <h3 style="font-size:var(--text-label);font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink);margin-bottom:0.5rem;">Transport Integration</h3>
+          <p style="font-size:var(--text-card);color:var(--ink-soft);line-height: var(--leading);">Uber-like app service integration and location-based emergency services for safety on the road.</p>
         </div>
       </div>
     </section>
