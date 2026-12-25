@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Blocks every outside request. Only the inline CSS and JavaScript in this file can run. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'" />
+  <title>Rentwise Austin — Rent Calculator | Marc Louis-Charles</title>
+  <meta name="description" content="A simple rent calculator. Enter your monthly take-home pay, debts, expenses and savings goal to see three rent amounts." />
+  <!-- Empty icon, so the browser does not ask the server for one. -->
+  <link rel="icon" href="data:," />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #111110;
+      --ink-soft: #55554e;
+      --paper: #fafaf8;
+      --paper-warm: #f3f2ee;
+      --accent: #1d6a4e;
+      --accent-light: #e8f5f0;
+      --border: #e4e3de;
+      --field-border: #75756d;
+      --error: #a3260f;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+    }
+
+    [hidden] { display: none !important; }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+    .skip-link { position: absolute; left: 1rem; top: -10rem; background: var(--paper); padding: 0.75rem 1rem; z-index: 2; }
+    .skip-link:focus { top: 0.5rem; }
+
+    nav {
+      display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+      justify-content: space-between; align-items: center;
+      padding: 1.25rem 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.88rem; padding: 0.25rem 0; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    nav .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
+
+    .hero { background: #0d2b1e; color: #fff; padding: 4rem; }
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.75rem); line-height: 1.1; margin-bottom: 1rem; }
+    .hero h1 em { color: #a9c4b7; }
+    .hero p { max-width: 60ch; color: #dce8e2; }
+    .hero p + p { margin-top: 0.75rem; }
+
+    main section { padding: 3.5rem 4rem; border-bottom: 1px solid var(--border); }
+    .inner { max-width: 62rem; }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.5vw, 2.1rem); line-height: 1.2; margin-bottom: 0.75rem; }
+    h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .lead { color: var(--ink-soft); max-width: 68ch; margin-bottom: 2rem; }
+
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+    label { display: block; font-weight: 600; }
+    .hint { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 0.4rem; }
+    input {
+      width: 100%; min-height: 3rem; padding: 0.6rem 0.85rem;
+      font: inherit; font-size: 1.1rem; color: var(--ink); background: #fff;
+      border: 1px solid var(--field-border); border-radius: 0;
+    }
+    input[aria-invalid="true"] { border: 2px solid var(--error); }
+    .error { color: var(--error); font-size: 0.95rem; font-weight: 600; margin-top: 0.4rem; }
+
+    button {
+      margin-top: 2rem; min-height: 3rem; padding: 0.75rem 1.75rem;
+      font: inherit; font-weight: 600; color: var(--paper); background: var(--ink);
+      border: 2px solid var(--ink); border-radius: 0; cursor: pointer;
+    }
+    button:hover { background: var(--accent); border-color: var(--accent); }
+    .form-status { margin-top: 1rem; min-height: 1.6em; color: var(--ink-soft); }
+
+    .results { background: var(--paper-warm); }
+    .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin-bottom: 2rem; }
+    .tier { background: var(--paper); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 1.5rem; }
+    .tier .share { color: var(--ink-soft); font-size: 0.9rem; }
+    .tier .rent { font-family: var(--serif); font-size: 2.1rem; line-height: 1.2; margin: 0.75rem 0 0.25rem; }
+    .tier .rent small { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); }
+    .tier .note { margin-top: 0.85rem; padding: 0.75rem 0.85rem; background: var(--paper-warm); border-left: 3px solid var(--field-border); font-size: 0.92rem; }
+
+    .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+    .panel { background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 1.5rem; }
+    .message { max-width: 68ch; margin-bottom: 1.5rem; }
+
+    details { background: var(--paper); border: 1px solid var(--border); padding: 1rem 1.5rem; }
+    summary { font-weight: 600; cursor: pointer; padding: 0.35rem 0; }
+    details ol { padding: 0.75rem 0 0.5rem 1.25rem; }
+    details li { margin-bottom: 0.75rem; }
+
+    .plain-list { padding-left: 1.25rem; max-width: 68ch; }
+    .plain-list li { margin-bottom: 0.6rem; }
+
+    .fmr { display: grid; grid-template-columns: repeat(2, minmax(0, 16rem)); gap: 1rem; margin-bottom: 1.5rem; }
+    .fmr div { background: var(--paper-warm); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; }
+    .fmr dt { color: var(--ink-soft); }
+    .fmr dd { font-family: var(--serif); font-size: 1.6rem; }
+
+    footer { padding: 2.5rem 4rem; background: var(--paper-warm); color: var(--ink-soft); }
+
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero, main section, footer { padding: 2.5rem 1.25rem; }
+      .tiers { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .fields, .options, .fmr { grid-template-columns: minmax(0, 1fr); }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#calculator">Skip to the calculator</a>
+
+<nav aria-label="Site">
+  <a href="/portfolio/" class="nav-logo">Marc</a>
+  <a href="/portfolio/rentwise-case-study.html">Read the case study</a>
+</nav>
+
+<main>
+  <div class="hero">
+    <h1>Rentwise <em>Austin</em></h1>
+    <p>See what rent could fit your budget. Enter four monthly amounts and get three rent options.</p>
+    <p>Nothing you type is saved or sent anywhere. The math happens in your browser.</p>
+  </div>
+
+  <section id="calculator" aria-labelledby="calculator-title">
+    <div class="inner">
+      <h2 id="calculator-title">Your monthly numbers</h2>
+      <p class="lead">Fill in all four boxes. Enter 0 if you have none.</p>
+
+      <noscript><p class="message"><strong>This calculator needs JavaScript.</strong> Please turn it on in your browser to use this page.</p></noscript>
+
+      <!-- The inputs have no "name", so their values can never end up in the URL. -->
+      <form id="rent-form" novalidate autocomplete="off">
+        <div class="fields">
+          <div>
+            <label for="income">Take-home pay</label>
+            <p class="hint" id="income-hint">What you get each month after taxes. Example: 4,000</p>
+            <input id="income" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="income-hint" />
+            <p class="error" id="income-error" hidden></p>
+          </div>
+          <div>
+            <label for="debts">Debt payments</label>
+            <p class="hint" id="debts-hint">Loans, credit cards and car payments. Example: 300</p>
+            <input id="debts" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="debts-hint" />
+            <p class="error" id="debts-error" hidden></p>
+          </div>
+          <div>
+            <label for="expenses">Fixed expenses, not rent</label>
+            <p class="hint" id="expenses-hint">Food, phone, insurance and so on. Example: 900</p>
+            <input id="expenses" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="expenses-hint" />
+            <p class="error" id="expenses-error" hidden></p>
+          </div>
+          <div>
+            <label for="savings">Savings goal</label>
+            <p class="hint" id="savings-hint">What you want to save each month. Example: 400</p>
+            <input id="savings" type="text" inputmode="decimal" autocomplete="off" required aria-describedby="savings-hint" />
+            <p class="error" id="savings-error" hidden></p>
+          </div>
+        </div>
+        <button type="submit">Calculate my rent</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="results" id="results" aria-labelledby="results-title" hidden>
+    <div class="inner">
+      <h2 id="results-title" tabindex="-1"></h2>
+      <div id="results-body"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="know-title">
+    <div class="inner">
+      <h2 id="know-title">Good to know</h2>
+      <ul class="plain-list">
+        <li><strong>This is an estimate, not financial advice.</strong></li>
+        <li>Rentwise uses your take-home pay, which is your pay after taxes. The common 30% rule usually uses pay before taxes. So 30% here is usually a smaller amount than 30% under that rule.</li>
+        <li>Utilities, deposits and fees are not included, unless you add them to your expenses.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="austin-title">
+    <div class="inner">
+      <h2 id="austin-title">Austin rents, for reference</h2>
+      <p class="lead">These are Fair Market Rents for fiscal year 2027. They took effect October 1, 2026. The U.S. Department of Housing and Urban Development (HUD) sets them each year.</p>
+      <dl class="fmr">
+        <div><dt>1 bedroom</dt><dd>$1,530 a month</dd></div>
+        <div><dt>2 bedrooms</dt><dd>$1,817 a month</dd></div>
+      </dl>
+      <ul class="plain-list">
+        <li>They cover the whole Austin-Round Rock-San Marcos, TX metro area. That is Bastrop, Caldwell, Hays, Travis and Williamson counties. Rents in one neighborhood can be higher or lower.</li>
+        <li>They include basic utilities. Your results above do not, unless you added utilities to your expenses.</li>
+        <li>They are estimates for a whole area. They are not current listings.</li>
+        <li>Source: <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY2027_FMR_Schedule.pdf" target="_blank" rel="noopener noreferrer">HUD's fiscal year 2027 rent table (PDF, page 45, opens in a new tab)</a>. Checked December 24, 2026.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made by Marc Louis-Charles. <a href="/portfolio/rentwise-case-study.html">Read the Rentwise case study</a>.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // All money is kept as whole cents, so there are no decimal rounding errors.
+  var MAX_CENTS = 1000000 * 100;
+  var SMALL_CUSHION_CENTS = 100 * 100;
+  var TIERS = [
+    { name: 'Conservative', percent: 30 },
+    { name: 'Moderate', percent: 35 },
+    { name: 'Stretch', percent: 40 }
+  ];
+  var FIELDS = [
+    { id: 'income', label: 'take-home pay' },
+    { id: 'debts', label: 'debt payments' },
+    { id: 'expenses', label: 'fixed expenses' },
+    { id: 'savings', label: 'savings goal' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+
+  // ---- Reading what the person typed ----
+
+  function parseMoney(text, label) {
+    var value = text.trim();
+    if (value === '') return { error: 'Enter your ' + label + '. If you have none, enter 0.' };
+    if (/^\$?\s*[-\u2212]\s*\$?\s*[\d.,]+$/.test(value)) return { error: 'Enter 0 or more. This number can\u2019t be negative.' };
+    var match = /^\$?\s*(\d{1,3}(?:,\d{3})+|\d*)(?:\.(\d*))?$/.exec(value);
+    if (!match || !/\d/.test(value)) return { error: 'Enter a number, like 400 or 1,250.50.' };
+    var fraction = match[2] || '';
+    if (fraction.length > 2) return { error: 'Use no more than two digits after the decimal point.' };
+    var cents = Number(match[1].replace(/,/g, '') || '0') * 100 + Number((fraction + '00').slice(0, 2));
+    if (cents > MAX_CENTS) return { error: 'This is more than $1,000,000 a month. Please check the number.' };
+    return { cents: cents };
+  }
+
+  // ---- The math ----
+
+  function calculate(input) {
+    var spoken = input.debts + input.expenses + input.savings;
+    var available = input.income - spoken;
+    var result = { input: input, spoken: spoken, available: available };
+
+    if (input.income === 0) { result.kind = 'no-income'; return result; }
+
+    if (available < 100) {
+      // Multiply before dividing, and round up, so the person really reaches the 30% tier.
+      result.freeUp = Math.ceil((input.income * 30 - available * 100) / 100);
+      result.incomeNeeded = Math.ceil(spoken / 70) * 100;
+      result.kind = result.freeUp > 0 ? 'nothing-affordable' : 'tiny-income';
+      return result;
+    }
+
+    result.kind = 'tiers';
+    result.tiers = TIERS.map(function (tier) {
+      var target = Math.floor(input.income * tier.percent / 100);
+      var targetRent = Math.floor(target / 100) * 100;
+      var rent = Math.floor(Math.min(target, available) / 100) * 100;
+      return {
+        name: tier.name, percent: tier.percent, target: target, targetRent: targetRent,
+        rent: rent, left: available - rent, lowered: rent < targetRent
+      };
+    });
+    return result;
+  }
+
+  // ---- Showing the results ----
+
+  function money(cents) {
+    var size = Math.abs(cents);
+    var text = Math.floor(size / 100).toString().replace(/\B(?=(\d{3})+$)/g, ',');
+    if (size % 100) text += '.' + ('0' + size % 100).slice(-2);
+    return (cents < 0 ? '\u2212$' : '$') + text;
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function cushionNote(left) {
+    if (left < 100) return 'No cushion. Nothing would be left for surprise costs.';
+    if (left < SMALL_CUSHION_CENTS) return 'Almost no cushion. Only ' + money(left) + ' would be left for surprise costs.';
+    return '';
+  }
+
+  function tierCard(tier, available) {
+    var card = el('li', 'tier');
+    card.appendChild(el('h3', '', tier.name));
+    card.appendChild(el('p', 'share', 'Up to ' + tier.percent + '% of take-home pay'));
+    var rent = el('p', 'rent', money(tier.rent) + ' ');
+    rent.appendChild(el('small', '', 'a month'));
+    card.appendChild(rent);
+    card.appendChild(el('p', 'left', money(tier.left) + ' left each month, after savings'));
+    if (tier.lowered) {
+      card.appendChild(el('p', 'note lowered', 'Lowered from ' + money(tier.targetRent) + '. You have ' + money(available) + ' left after debts, expenses and savings, so rent can\u2019t be more than that.'));
+    }
+    var cushion = cushionNote(tier.left);
+    if (cushion) card.appendChild(el('p', 'note cushion', cushion));
+    return card;
+  }
+
+  function explanation(result) {
+    var input = result.input;
+    var details = el('details');
+    details.appendChild(el('summary', '', 'How was this calculated?'));
+    var steps = el('ol');
+    steps.appendChild(el('li', '', 'We started with your take-home pay: ' + money(input.income) + '.'));
+    steps.appendChild(el('li', '', 'We took away debts (' + money(input.debts) + '), expenses (' + money(input.expenses) + ') and savings (' + money(input.savings) + '). ' +
+      money(input.income) + ' \u2212 ' + money(input.debts) + ' \u2212 ' + money(input.expenses) + ' \u2212 ' + money(input.savings) + ' = ' + money(result.available) + '. This is the most you could spend on rent.'));
+    if (result.kind === 'tiers') {
+      result.tiers.forEach(function (tier) {
+        var why = tier.target <= result.available
+          ? 'You have enough for that. '
+          : 'That is more than the ' + money(result.available) + ' you have, so we used the lower number. ';
+        steps.appendChild(el('li', '', tier.name + ': ' + tier.percent + '% of ' + money(input.income) + ' is ' + money(tier.target) + '. ' + why +
+          'Rounded down to a whole dollar, the rent is ' + money(tier.rent) + '. ' +
+          money(result.available) + ' \u2212 ' + money(tier.rent) + ' = ' + money(tier.left) + ' left.'));
+      });
+    } else {
+      var target = Math.ceil(input.income * 30 / 100);
+      steps.appendChild(el('li', '', 'The conservative option is 30% of your pay: ' + money(target) + '. You have ' + money(result.available) + '. The gap is ' + money(result.freeUp) + '.'));
+      steps.appendChild(el('li', '', 'For the pay option, debts, expenses and savings add up to ' + money(result.spoken) + '. Those can use 70% of your pay, which leaves 30% for rent. ' +
+        money(result.spoken) + ' \u00f7 0.70, rounded up to a whole dollar, is ' + money(result.incomeNeeded) + '.'));
+    }
+    details.appendChild(steps);
+    return details;
+  }
+
+  function optionPanel(title, text) {
+    var panel = el('div', 'panel');
+    panel.appendChild(el('h3', '', title));
+    panel.appendChild(el('p', '', text));
+    return panel;
+  }
+
+  function show(result) {
+    var title = $('results-title');
+    var body = $('results-body');
+    var spokenSummary;
+    body.textContent = '';
+
+    if (result.kind === 'no-income' || result.kind === 'tiny-income') {
+      var none = result.kind === 'no-income';
+      title.textContent = none ? 'There\u2019s no income to work from yet' : 'This income is too small to work from';
+      spokenSummary = none
+        ? 'That\u2019s okay. When you have take-home pay, or know what it will be, enter it here and we\u2019ll show you some rent options.'
+        : 'Rentwise works in whole dollars. Please check your take-home pay and try again.';
+      body.appendChild(el('p', 'message', spokenSummary));
+    } else if (result.kind === 'nothing-affordable') {
+      title.textContent = 'There\u2019s no room for rent yet';
+      var gap = result.available < 0
+        ? 'Your debts, expenses and savings add up to ' + money(-result.available) + ' more than your take-home pay.'
+        : result.available === 0
+          ? 'Your debts, expenses and savings use all of your take-home pay.'
+          : 'Your debts, expenses and savings use almost all of your take-home pay.';
+      spokenSummary = gap + ' That leaves nothing for rent right now.';
+      body.appendChild(el('p', 'message', spokenSummary + ' This can happen, and it can change. Here are two separate ways to reach the conservative option, which is 30% of your pay.'));
+      var options = el('div', 'options');
+      options.appendChild(optionPanel('Option 1: Free up ' + money(result.freeUp) + ' a month',
+        'This could come from debts, expenses or savings, or a mix. Together they are ' + money(result.spoken) + ' now.'));
+      options.appendChild(optionPanel('Option 2: Raise your take-home pay to ' + money(result.incomeNeeded) + ' a month',
+        'This works if your debts, expenses and savings stay the same. You bring home ' + money(result.input.income) + ' now.'));
+      body.appendChild(options);
+      body.appendChild(explanation(result));
+    } else {
+      title.textContent = 'Your rent options';
+      body.appendChild(el('p', 'lead', 'Conservative keeps rent lowest. Stretch goes highest and leaves you the least.'));
+      var list = el('ul', 'tiers');
+      list.setAttribute('role', 'list');
+      result.tiers.forEach(function (tier) { list.appendChild(tierCard(tier, result.available)); });
+      body.appendChild(list);
+      body.appendChild(explanation(result));
+      spokenSummary = result.tiers.map(function (tier) {
+        return tier.name + ': ' + money(tier.rent) + ' rent, ' + money(tier.left) + ' left' + (tier.lowered ? ', lowered' : '');
+      }).join('. ') + '.';
+    }
+
+    $('results').hidden = false;
+    return spokenSummary;
+  }
+
+  function hideResults() {
+    $('results').hidden = true;
+    $('results-title').textContent = '';
+    $('results-body').textContent = '';
+  }
+
+  // ---- Errors ----
+
+  function setError(id, message) {
+    var input = $(id);
+    var error = $(id + '-error');
+    error.textContent = message ? 'Error: ' + message : '';
+    error.hidden = !message;
+    input.setAttribute('aria-describedby', (message ? id + '-error ' : '') + id + '-hint');
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  // ---- Events ----
+
+  var status = $('form-status');
+
+  $('rent-form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var input = {};
+    var bad = [];
+    FIELDS.forEach(function (field) {
+      var parsed = parseMoney($(field.id).value, field.label);
+      setError(field.id, parsed.error);
+      if (parsed.error) bad.push(field.id);
+      else input[field.id] = parsed.cents;
+    });
+
+    if (bad.length) {
+      hideResults();
+      status.textContent = bad.length === 1 ? 'One box needs a fix.' : bad.length + ' boxes need a fix.';
+      $(bad[0]).focus();
+      return;
+    }
+
+    status.textContent = 'Your results are below. ' + show(calculate(input));
+    $('results-title').focus();
+  });
+
+  // Old results would not match the new numbers, so take them away.
+  $('rent-form').addEventListener('input', function (event) {
+    setError(event.target.id, '');
+    if (!$('results').hidden) {
+      hideResults();
+      status.textContent = 'You changed a number. Select \u201cCalculate my rent\u201d to see new results.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
