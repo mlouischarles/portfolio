@@ -10,6 +10,26 @@
   <!-- Empty icon, so the browser does not ask the server for one. -->
   <link rel="icon" href="data:," />
   <style>
+    /* Same text sizes as text.css. Copied here because this page blocks every outside file.
+       If you change one, change the other. */
+    :root {
+      --text-label: 0.8125rem;   /* 13px: small labels and tags in capitals */
+      --text-small: 0.9375rem;   /* 15px: captions, hints, menu links, buttons, tags */
+      --text-card: 1rem;         /* 16px: text in cards */
+      --text-body: 1.0625rem;    /* 17px on phones, 18px on computers (below) */
+      --text-lead: 1.25rem;      /* 20px: quotes, statements and small headings */
+      --leading: 1.6;
+      --measure: 45ch;           /* about 75 characters at most */
+      --ink-muted: #6b6b63;      /* grey text on light backgrounds */
+    }
+
+    @media (min-width: 56.3125em) {
+      :root { --text-body: 1.125rem; }
+    }
+
+    /* Applies only where a page sets no width of its own */
+    :where(p, li, dd) { max-width: var(--measure); }
+
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
@@ -30,7 +50,7 @@
       font-family: var(--sans);
       background: var(--paper);
       color: var(--ink);
-      font-size: 1rem;
+      font-size: var(--text-body);
       line-height: 1.6;
       overflow-wrap: break-word;
     }
@@ -54,32 +74,32 @@
       padding: 1.25rem max(4rem, calc((100% - 62rem) / 2));
       border-bottom: 1px solid var(--border);
     }
-    nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.88rem; padding: 0.25rem 0; }
+    nav a { color: var(--ink-soft); text-decoration: none; font-size: var(--text-card); padding: 0.25rem 0; }
     nav a:hover { color: var(--accent); text-decoration: underline; }
     nav .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); }
 
     .hero { background: #0d2b1e; color: #fff; padding: 4rem max(4rem, calc((100% - 62rem) / 2)); }
     .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.75rem); line-height: 1.1; margin-bottom: 1rem; }
     .hero h1 em { color: #a9c4b7; }
-    .hero p { max-width: 60ch; color: #dce8e2; }
+    .hero p { max-width: var(--measure); color: #dce8e2; }
     .hero p + p { margin-top: 0.75rem; }
 
     main section { padding: 3.5rem max(4rem, calc((100% - 62rem) / 2)); border-bottom: 1px solid var(--border); }
     .inner { max-width: 62rem; }
     h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.5vw, 2.1rem); line-height: 1.2; margin-bottom: 0.75rem; }
-    h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.35rem; }
-    .lead { color: var(--ink-soft); max-width: 68ch; margin-bottom: 2rem; }
+    h3 { font-size: var(--text-lead); font-weight: 600; margin-bottom: 0.35rem; }
+    .lead { color: var(--ink-soft); max-width: var(--measure); margin-bottom: 2rem; }
 
     .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; }
     label { display: block; font-weight: 600; }
-    .hint { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 0.4rem; }
+    .hint { color: var(--ink-soft); font-size: var(--text-card); margin-bottom: 0.4rem; }
     input {
       width: 100%; min-height: 3rem; padding: 0.6rem 0.85rem;
-      font: inherit; font-size: 1.1rem; color: var(--ink); background: #fff;
+      font: inherit; font-size: var(--text-lead); color: var(--ink); background: #fff;
       border: 1px solid var(--field-border); border-radius: 0;
     }
     input[aria-invalid="true"] { border: 2px solid var(--error); }
-    .error { color: var(--error); font-size: 0.95rem; font-weight: 600; margin-top: 0.4rem; }
+    .error { color: var(--error); font-size: var(--text-card); font-weight: 600; margin-top: 0.4rem; }
 
     button {
       margin-top: 2rem; min-height: 3rem; padding: 0.75rem 1.75rem;
@@ -92,28 +112,28 @@
     .results { background: var(--paper-warm); }
     .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; list-style: none; margin-bottom: 2rem; }
     .tier { background: var(--paper); border: 1px solid var(--border); border-top: 4px solid var(--accent); padding: 1.5rem; }
-    .tier .share { color: var(--ink-soft); font-size: 0.9rem; }
+    .tier .share { color: var(--ink-soft); font-size: var(--text-card); }
     .tier .rent { font-family: var(--serif); font-size: 2.1rem; line-height: 1.2; margin: 0.75rem 0 0.25rem; }
-    .tier .rent small { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); }
-    .tier .note { margin-top: 0.85rem; padding: 0.75rem 0.85rem; background: var(--paper-warm); border-left: 3px solid var(--field-border); font-size: 0.92rem; }
+    .tier .rent small { font-family: var(--sans); font-size: var(--text-card); color: var(--ink-soft); }
+    .tier .note { margin-top: 0.85rem; padding: 0.75rem 0.85rem; background: var(--paper-warm); border-left: 3px solid var(--field-border); font-size: var(--text-card); }
 
     .single { max-width: 40rem; margin-bottom: 2rem; }
     .single h3 { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.25; margin-bottom: 0.75rem; }
     .single .left { margin-top: 0.75rem; }
     .compare { margin-bottom: 2rem; }
-    .compare p { max-width: 68ch; }
+    .compare p { max-width: var(--measure); }
     .compare p + p { margin-top: 0.75rem; }
 
     .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
     .panel { background: var(--paper); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 1.5rem; }
-    .message { max-width: 68ch; margin-bottom: 1.5rem; }
+    .message { max-width: var(--measure); margin-bottom: 1.5rem; }
 
     details { background: var(--paper); border: 1px solid var(--border); padding: 1rem 1.5rem; }
     summary { font-weight: 600; cursor: pointer; padding: 0.35rem 0; }
     details ol { padding: 0.75rem 0 0.5rem 1.25rem; }
     details li { margin-bottom: 0.75rem; }
 
-    .plain-list { padding-left: 1.25rem; max-width: 68ch; }
+    .plain-list { padding-left: 1.25rem; max-width: var(--measure); }
     .plain-list li { margin-bottom: 0.6rem; }
 
     .fmr { display: grid; grid-template-columns: repeat(2, minmax(0, 16rem)); gap: 1rem; margin-bottom: 1.5rem; }
@@ -123,12 +143,12 @@
 
     footer { padding: 2.5rem max(4rem, calc((100% - 62rem) / 2)); background: var(--paper-warm); color: var(--ink-soft); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 56.25em) {
       nav { padding: 1rem 1.25rem; }
       .hero, main section, footer { padding: 2.5rem 1.25rem; }
       .tiers { grid-template-columns: minmax(0, 1fr); }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 35em) {
       .fields, .options, .fmr { grid-template-columns: minmax(0, 1fr); }
       button { width: 100%; }
     }

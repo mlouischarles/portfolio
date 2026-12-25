@@ -6,13 +6,13 @@
   <title>Chase Crypto Wallet — Case Study | Marc Louis-Charles</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="text.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --ink: #111110;
       --ink-soft: #55554e;
-      --ink-muted: #99998f;
       --paper: #fafaf8;
       --paper-warm: #f3f2ee;
       --accent: #1d4ed8;
@@ -28,7 +28,7 @@
       font-family: var(--sans);
       background: var(--paper);
       color: var(--ink);
-      font-size: 16px; line-height: 1.6; font-weight: 300; overflow-x: hidden;
+      font-size: var(--text-body); line-height: 1.6; font-weight: 300; overflow-x: hidden;
     }
 
     @keyframes fadeUp {
@@ -47,14 +47,14 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-    .nav-back { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
+    .nav-back { display: inline-flex; align-items: center; gap: 0.5rem; font-size: var(--text-label); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; transition: color 0.2s; }
     .nav-back:hover { color: var(--accent); }
 
     /* LAYOUT */
-    .page-layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; padding-top: 68px; }
+    .page-layout { display: grid; grid-template-columns: 13.75rem minmax(0, 1fr); min-height: 100vh; padding-top: 68px; }
     .sidebar { position: sticky; top: 68px; height: calc(100vh - 68px); padding: 3rem 2rem; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.25rem; overflow-y: auto; }
-    .sidebar-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem; margin-top: 0.5rem; }
-    .sidebar a { font-size: 0.82rem; color: var(--ink-muted); text-decoration: none; padding: 0.4rem 0.75rem; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; display: block; }
+    .sidebar-label { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem; margin-top: 0.5rem; }
+    .sidebar a { font-size: var(--text-small); color: var(--ink-muted); text-decoration: none; padding: 0.4rem 0.75rem; border-left: 2px solid transparent; transition: color 0.2s, border-color 0.2s; display: block; }
     .sidebar a:hover, .sidebar a.active { color: var(--accent); border-left-color: var(--accent); }
 
     /* HERO */
@@ -63,58 +63,58 @@
     .case-hero::after { content: ''; position: absolute; bottom: -60px; left: 4rem; width: 260px; height: 260px; border-radius: 50%; border: 1px solid rgba(29,78,216,0.15); }
 
     .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.1s ease both; flex-wrap: wrap; }
-    .hero-tag { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; background: rgba(29,78,216,0.2); border: 1px solid rgba(29,78,216,0.4); padding: 0.25rem 0.75rem; }
-    .hero-tag-plain { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .hero-tag { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; background: rgba(29,78,216,0.2); border: 1px solid rgba(29,78,216,0.4); padding: 0.25rem 0.75rem; }
+    .hero-tag-plain { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); }
 
     .case-hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 4.5vw, 4.5rem); color: #fff; line-height: 1.05; margin-bottom: 1.25rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.2s ease both; }
-    .case-hero h1 em { font-style: italic; color: rgba(255,255,255,0.4); }
-    .case-hero p.hero-desc { font-size: 1rem; color: rgba(255,255,255,0.55); max-width: 60ch; line-height: 1.8; position: relative; z-index: 1; animation: fadeUp 0.6s 0.3s ease both; }
+    .case-hero h1 em { font-style: italic; color: var(--on-dark-muted); }
+    .case-hero p.hero-desc { font-size: var(--text-body); color: var(--on-dark-muted); max-width: var(--measure); line-height: var(--leading); position: relative; z-index: 1; animation: fadeUp 0.6s 0.3s ease both; }
     .hero-stats-row { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); position: relative; z-index: 1; animation: fadeUp 0.6s 0.4s ease both; flex-wrap: wrap; }
     .hero-stat-val { font-family: var(--serif); font-size: 1.8rem; color: #fff; line-height: 1; margin-bottom: 0.2rem; }
-    .hero-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; text-transform: uppercase; }
+    .hero-stat-label { font-size: var(--text-label); color: var(--on-dark-muted); letter-spacing: 0.08em; text-transform: uppercase; }
 
     /* SECTIONS */
     .case-section { padding: 5rem 4rem; border-bottom: 1px solid var(--border); }
     .alt-bg { background: var(--paper-warm); }
     .section-eyebrow { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
-    .eyebrow-num { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow-num { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
     .eyebrow-title { font-family: var(--serif); font-size: clamp(1.75rem, 2.5vw, 2.25rem); color: var(--ink); line-height: 1.1; }
 
-    .prose { font-size: 1rem; color: var(--ink-soft); line-height: 1.9; max-width: 68ch; }
+    .prose { font-size: var(--text-body); color: var(--ink-soft); line-height: var(--leading); max-width: var(--measure); }
     .prose strong { color: var(--ink); font-weight: 500; }
 
     /* OVERVIEW */
-    .overview-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 5rem; align-items: start; }
+    .overview-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 5rem; align-items: start; }
     .overview-meta { display: flex; flex-direction: column; gap: 1px; }
     .meta-item { padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 2px solid transparent; transition: border-color 0.2s; }
     .meta-item:hover { border-left-color: var(--accent); }
-    .meta-item h4 { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
-    .meta-item p { font-size: 0.88rem; color: var(--ink-soft); }
+    .meta-item h4 { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+    .meta-item p { font-size: var(--text-card); color: var(--ink-soft); }
 
     /* GRIDS */
-    .two-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); margin-top: 3rem; }
-    .three-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); margin-top: 3rem; }
-    .four-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border); margin-top: 3rem; }
+    .two-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px; background: var(--border); margin-top: 3rem; }
+    .three-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--border); margin-top: 3rem; }
+    .four-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11.5rem, (100% - 4rem) / 4)), 1fr)); gap: 2px; background: var(--border); margin-top: 3rem; }
 
     .card { background: var(--paper); padding: 2rem; }
     .card.hover:hover { background: var(--accent-light); transition: background 0.2s; }
-    .card-num { font-family: var(--serif); font-size: 3rem; color: var(--border); line-height: 1; margin-bottom: 1rem; }
+    .card-num { font-family: var(--serif); font-size: 3rem; color: var(--ink-muted); line-height: 1; margin-bottom: 1rem; }
     .card-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
-    .card h3 { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.5rem; }
-    .card p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+    .card h3 { font-size: var(--text-small); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.5rem; }
+    .card p { font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
     .card-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.75rem; }
-    .card-list li { font-size: 0.85rem; color: var(--ink-soft); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.6; }
+    .card-list li { font-size: var(--text-card); color: var(--ink-soft); display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.6; }
     .card-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
 
     /* INNOVATION CALLOUT */
-    .innovation-block { padding: 2.5rem; background: #0a0e1a; margin-top: 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-    .innovation-block .label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; margin-bottom: 1rem; }
-    .innovation-block .text { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: rgba(255,255,255,0.8); line-height: 1.7; }
-    .innovation-block .context { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.75; }
+    .innovation-block { padding: 2.5rem; background: #0a0e1a; margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+    .innovation-block .label { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #93c5fd; margin-bottom: 1rem; }
+    .innovation-block .text { font-family: var(--serif); font-style: italic; font-size: var(--text-lead); color: rgba(255,255,255,0.8); line-height: var(--leading); }
+    .innovation-block .context { font-size: var(--text-card); color: var(--on-dark-muted); line-height: var(--leading); }
 
     /* MARKET TABLE */
-    .market-table { width: 100%; border-collapse: collapse; margin-top: 3rem; font-size: 0.85rem; }
-    .market-table th { padding: 0.85rem 1.25rem; background: var(--ink); color: white; text-align: left; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .market-table { width: 100%; border-collapse: collapse; margin-top: 3rem; font-size: var(--text-card); }
+    .market-table th { padding: 0.85rem 1.25rem; background: var(--ink); color: white; text-align: left; font-size: var(--text-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
     .market-table td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--ink-soft); }
     .market-table tr:nth-child(even) td { background: var(--paper-warm); }
     .market-table tr:first-child td { background: var(--accent-light); color: var(--ink); font-weight: 500; }
@@ -122,57 +122,70 @@
     .dash { color: var(--ink-muted); }
 
     /* TAM/SAM/SOM */
-    .tam-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border); margin-top: 3rem; }
+    .tam-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--border); margin-top: 3rem; }
     .tam-card { padding: 2.5rem; text-align: center; }
     .tam-card.t1 { background: #0a0e1a; }
     .tam-card.t2 { background: #0f1929; }
     .tam-card.t3 { background: #1a2d4a; }
-    .tam-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.75rem; }
-    .tam-tier { font-size: 0.8rem; font-weight: 700; color: #93c5fd; margin-bottom: 0.35rem; }
+    .tam-label { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); margin-bottom: 0.75rem; }
+    .tam-tier { font-size: var(--text-small); font-weight: 700; color: #93c5fd; margin-bottom: 0.35rem; }
     .tam-val { font-family: var(--serif); font-size: 2.5rem; color: #fff; line-height: 1; margin-bottom: 0.35rem; }
-    .tam-desc { font-size: 0.75rem; color: rgba(255,255,255,0.35); line-height: 1.5; }
+    .tam-desc { font-size: var(--text-small); color: var(--on-dark-muted); line-height: var(--leading); }
 
     /* OKR TABLE */
-    .okr-table { width: 100%; border-collapse: collapse; margin-top: 3rem; font-size: 0.85rem; }
-    .okr-table th { padding: 0.85rem 1.25rem; background: #0a0e1a; color: white; text-align: left; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .okr-table { width: 100%; border-collapse: collapse; margin-top: 3rem; font-size: var(--text-card); }
+    .okr-table th { padding: 0.85rem 1.25rem; background: #0a0e1a; color: white; text-align: left; font-size: var(--text-label); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
     .okr-table td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); color: var(--ink-soft); vertical-align: top; }
     .okr-table tr:nth-child(even) td { background: var(--paper-warm); }
-    .okr-obj { font-weight: 500; color: var(--ink); font-size: 0.88rem; }
+    .okr-obj { font-weight: 500; color: var(--ink); font-size: var(--text-card); }
 
     /* METRICS DARK */
     .metrics-dark { background: #0a0e1a; }
-    .metrics-dark .eyebrow-num { color: rgba(29,78,216,0.8); }
+    .metrics-dark .eyebrow-num { color: #5078e7; }
     .metrics-dark .eyebrow-title { color: white; }
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: rgba(255,255,255,0.05); margin-top: 3rem; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11.5rem, (100% - 4rem) / 4)), 1fr)); gap: 2px; background: rgba(255,255,255,0.05); margin-top: 3rem; }
     .metric-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 2rem; }
     .metric-val { font-family: var(--serif); font-size: 2rem; color: #93c5fd; line-height: 1; margin-bottom: 0.35rem; }
-    .metric-label { font-size: 0.72rem; color: rgba(255,255,255,0.35); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.5; }
+    .metric-label { font-size: var(--text-label); color: var(--on-dark-muted); letter-spacing: 0.06em; text-transform: uppercase; line-height: var(--leading); }
 
     /* REFLECTION */
-    .reflection-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .reflection-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; margin-top: 3rem; }
     .reflection-card { padding: 2rem; background: var(--paper-warm); border-left: 3px solid var(--border); }
     .reflection-card.highlight { border-left-color: var(--accent); }
-    .reflection-card h4 { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
-    .reflection-card p { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
+    .reflection-card h4 { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem; }
+    .reflection-card p { font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
 
     /* FOOTER */
     .case-footer { padding: 5rem 4rem; background: var(--paper-warm); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     .footer-text h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.5rem; }
-    .footer-text p { font-size: 0.88rem; color: var(--ink-soft); }
+    .footer-text p { font-size: var(--text-card); color: var(--ink-soft); }
     .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.85rem 1.75rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s, transform 0.2s; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.85rem 1.75rem; font-size: var(--text-small); font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s, transform 0.2s; }
     .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
-    .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); text-decoration: none; font-size: 0.82rem; padding: 0.85rem 1.75rem; border: 1px solid var(--border); transition: color 0.2s, border-color 0.2s; }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); text-decoration: none; font-size: var(--text-small); padding: 0.85rem 1.75rem; border: 1px solid var(--border); transition: color 0.2s, border-color 0.2s; }
     .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
 
-    @media (max-width: 900px) {
+    @media (max-width: 56.25em) {
       nav { padding: 1rem 1.5rem; }
-      .page-layout { grid-template-columns: 1fr; }
+      .page-layout { grid-template-columns: minmax(0, 1fr); }
       .sidebar { display: none; }
       .case-hero, .case-section, .case-footer { padding: 3rem 1.5rem; }
-      .overview-grid, .two-grid, .three-grid, .four-grid, .tam-grid, .metrics-grid, .reflection-grid { grid-template-columns: 1fr; }
-      .innovation-block { grid-template-columns: 1fr; }
+      .overview-grid, .two-grid, .three-grid, .four-grid, .tam-grid, .metrics-grid, .reflection-grid { grid-template-columns: minmax(0, 1fr); }
+      .innovation-block { grid-template-columns: minmax(0, 1fr); }
       .case-footer { flex-direction: column; gap: 2rem; align-items: flex-start; }
+    }
+    /* Phones: each table row becomes a small card, so nothing is cut off */
+    @media (max-width: 47.9375em) {
+      .market-table, .okr-table, .market-table tbody, .okr-table tbody, .market-table tr, .okr-table tr, .market-table td, .okr-table td { display: block; }
+      .market-table thead, .okr-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .market-table td, .okr-table td { padding: 0.6rem 1rem; }
+      .market-table td:first-child, .okr-table td:first-child { font-weight: 500; color: var(--ink); padding-top: 1rem; }
+      .market-table td::before, .okr-table td::before { display: block; font-size: var(--text-label); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+      .market-table td:nth-child(2)::before { content: "Chase Pay"; }
+      .market-table td:nth-child(3)::before { content: "PayPal"; }
+      .market-table td:nth-child(4)::before { content: "Square Cash App"; }
+      .market-table td:nth-child(5)::before { content: "Google Pay"; }
+      .okr-table td:nth-child(2)::before { content: "Key Results"; }
     }
   </style>
 
@@ -254,20 +267,20 @@
     <section class="case-section" style="padding-top:2rem;padding-bottom:2rem;background:var(--paper-warm);border-bottom:1px solid var(--border);">
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:2rem;">
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Problem</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Chase app users lack a secure, integrated way to manage cryptocurrency alongside fiat banking.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Problem</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Chase app users lack a secure, integrated way to manage cryptocurrency alongside fiat banking.</p>
         </div>
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">My Role</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Product Manager for a General Assembly project.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">My Role</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Product Manager for a General Assembly project.</p>
         </div>
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Stage</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Concept & Wireframes.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Stage</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Concept & Wireframes.</p>
         </div>
         <div>
-          <h4 style="font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Key Outcome</h4>
-          <p style="font-size:0.88rem;color:var(--ink);line-height:1.5;">Sized a $1T TAM, conducted client research, and built wireframes targeting 300K new sign-ups.</p>
+          <h4 style="font-size:var(--text-label);letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:0.5rem;">Key Outcome</h4>
+          <p style="font-size:var(--text-card);color:var(--ink);line-height: var(--leading);">Sized a $1T TAM, conducted client research, and built wireframes targeting 300K new sign-ups.</p>
         </div>
       </div>
     </section>
@@ -359,8 +372,8 @@
 
       <!-- Problem statement -->
       <div style="margin-top:3rem;padding:2.5rem;background:var(--accent-light);border-left:4px solid var(--accent);" class="reveal">
-        <p style="font-size:0.65rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Problem Statement</p>
-        <p style="font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--ink);line-height:1.75;">"I need a way to transfer cryptocurrencies in the United States and overseas to other people using the Chase Pay mobile app because I need a secure way to complete these transactions. I would like to save money on fees when I complete a transaction."</p>
+        <p style="font-size:var(--text-label);font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;">Problem Statement</p>
+        <p style="font-family:var(--serif);font-style:italic;font-size:var(--text-lead);color:var(--ink);line-height: var(--leading);">"I need a way to transfer cryptocurrencies in the United States and overseas to other people using the Chase Pay mobile app because I need a secure way to complete these transactions. I would like to save money on fees when I complete a transaction."</p>
       </div>
 
       <div class="two-grid reveal">
@@ -399,19 +412,19 @@
       <div class="four-grid reveal">
         <div class="card" style="text-align:center;">
           <div style="font-family:var(--serif);font-size:2.5rem;color:var(--ink);line-height:1;margin-bottom:0.35rem;">2,000+</div>
-          <div style="font-size:0.72rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Cryptocurrencies exist</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Cryptocurrencies exist</div>
         </div>
         <div class="card" style="text-align:center;">
           <div style="font-family:var(--serif);font-size:2.5rem;color:var(--ink);line-height:1;margin-bottom:0.35rem;">$272B+</div>
-          <div style="font-size:0.72rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Crypto market cap at case time</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Crypto market cap at case time</div>
         </div>
         <div class="card" style="text-align:center;">
           <div style="font-family:var(--serif);font-size:2.5rem;color:var(--ink);line-height:1;margin-bottom:0.35rem;">51M</div>
-          <div style="font-size:0.72rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Chase active digital customers</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Chase active digital customers</div>
         </div>
         <div class="card" style="text-align:center;">
           <div style="font-family:var(--serif);font-size:2.5rem;color:var(--ink);line-height:1;margin-bottom:0.35rem;">$11B</div>
-          <div style="font-size:0.72rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Chase annual blockchain spend</div>
+          <div style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Chase annual blockchain spend</div>
         </div>
       </div>
 
@@ -465,7 +478,7 @@
             </tr>
           </tbody>
         </table>
-        <p style="font-size:0.72rem;color:var(--ink-muted);margin-top:0.75rem;">Chase's native banking integration is a key advantage — the proposed crypto wallet leverages this trust relationship that fintech competitors cannot replicate.</p>
+        <p style="font-size:var(--text-small);color:var(--ink-muted);margin-top:0.75rem;">Chase's native banking integration is a key advantage — the proposed crypto wallet leverages this trust relationship that fintech competitors cannot replicate.</p>
       </div>
     </section>
 
@@ -496,7 +509,7 @@
           <p class="tam-desc">The realistic short/medium-term opportunity Chase can capture with current resources and partnerships</p>
         </div>
       </div>
-      <p style="font-size:0.78rem;color:var(--ink-muted);margin-top:1rem;font-style:italic;" class="reveal">The mobile payment market more than doubled from $459B in 2015 to $1T in 2019 — establishing the TAM for the money transfer industry.</p>
+      <p style="font-size:var(--text-small);color:var(--ink-muted);margin-top:1rem;font-style:italic;" class="reveal">The mobile payment market more than doubled from $459B in 2015 to $1T in 2019 — establishing the TAM for the money transfer industry.</p>
     </section>
 
     <!-- SOLUTION -->
@@ -508,14 +521,14 @@
       <p class="prose reveal">The proposed solution integrates cryptocurrency e-wallets directly into Chase's existing mobile banking platform — giving customers a central, trusted place to manage both traditional banking and crypto assets without switching apps.</p>
 
       <!-- Client research quotes -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;" class="reveal">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, max(15rem, (100% - 4rem) / 2)), 1fr));gap:1.5rem;margin-top:3rem;" class="reveal">
         <div style="padding:1.5rem;background:var(--paper);border-left:3px solid var(--accent);">
-          <p style="font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink);line-height:1.65;margin-bottom:0.5rem;">"The feature of being able to send cryptocurrency to my family and friends in London and Africa. I want something secure and saving on fees would be great."</p>
-          <p style="font-size:0.72rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Client Survey — MP</p>
+          <p style="font-family:var(--serif);font-style:italic;font-size:var(--text-body);color:var(--ink);line-height: var(--leading);margin-bottom:0.5rem;">"The feature of being able to send cryptocurrency to my family and friends in London and Africa. I want something secure and saving on fees would be great."</p>
+          <p style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Client Survey — MP</p>
         </div>
         <div style="padding:1.5rem;background:var(--paper);border-left:3px solid var(--accent);">
-          <p style="font-family:var(--serif);font-style:italic;font-size:1rem;color:var(--ink);line-height:1.65;margin-bottom:0.5rem;">"Ability to exchange crypto as easily as cash person to person, without fees and the same level of privacy."</p>
-          <p style="font-size:0.72rem;color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Client Survey — DNF</p>
+          <p style="font-family:var(--serif);font-style:italic;font-size:var(--text-body);color:var(--ink);line-height: var(--leading);margin-bottom:0.5rem;">"Ability to exchange crypto as easily as cash person to person, without fees and the same level of privacy."</p>
+          <p style="font-size:var(--text-label);color:var(--ink-muted);letter-spacing:0.06em;text-transform:uppercase;">Client Survey — DNF</p>
         </div>
       </div>
 
@@ -589,48 +602,48 @@
       <div class="three-grid reveal">
         <!-- Screen 1 -->
         <div style="background:var(--paper);border:1px solid var(--border);border-radius:0.5rem;overflow:hidden;">
-          <div style="background:var(--ink);padding:0.75rem 1rem;font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);">Screen 1 — Coinbase Connect</div>
+          <div style="background:var(--ink);padding:0.75rem 1rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);">Screen 1 — Coinbase Connect</div>
           <div style="padding:1.5rem;">
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:0.7rem;color:#64748b;">
-              <div style="font-weight:700;color:var(--accent);margin-bottom:0.75rem;font-size:0.68rem;display:flex;align-items:center;gap:0.35rem;"><span style="font-size:1rem;">🏦</span> CHASE PAY</div>
-              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.5rem;margin-bottom:0.5rem;font-size:0.6rem;font-weight:600;color:#334155;">💰 Checking Account</div>
-              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.5rem;margin-bottom:0.5rem;font-size:0.6rem;font-weight:600;color:#334155;">💳 Credit Cards</div>
-              <div style="background:var(--accent);border-radius:0.25rem;padding:0.5rem;font-size:0.6rem;font-weight:700;color:white;display:flex;align-items:center;gap:0.35rem;">₿ Connect Crypto Wallet → Coinbase</div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:var(--text-small);color:#475569;">
+              <div style="font-weight:700;color:var(--accent);margin-bottom:0.75rem;font-size:var(--text-small);display:flex;align-items:center;gap:0.35rem;"><span style="font-size:var(--text-body);">🏦</span> CHASE PAY</div>
+              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.5rem;margin-bottom:0.5rem;font-size:var(--text-small);font-weight:600;color:#334155;">💰 Checking Account</div>
+              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.5rem;margin-bottom:0.5rem;font-size:var(--text-small);font-weight:600;color:#334155;">💳 Credit Cards</div>
+              <div style="background:var(--accent);border-radius:0.25rem;padding:0.5rem;font-size:var(--text-small);font-weight:700;color:white;display:flex;align-items:center;gap:0.35rem;">₿ Connect Crypto Wallet → Coinbase</div>
             </div>
-            <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Entry point in Chase app menu — users connect their preferred crypto wallet (starting with most popular wallets like Coinbase).</p>
+            <p style="font-size:var(--text-small);color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Entry point in Chase app menu — users connect their preferred crypto wallet (starting with most popular wallets like Coinbase).</p>
           </div>
         </div>
         <!-- Screen 2 -->
         <div style="background:var(--paper);border:1px solid var(--border);border-radius:0.5rem;overflow:hidden;">
-          <div style="background:var(--ink);padding:0.75rem 1rem;font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);">Screen 2 — Send Crypto</div>
+          <div style="background:var(--ink);padding:0.75rem 1rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);">Screen 2 — Send Crypto</div>
           <div style="padding:1.5rem;">
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:0.7rem;color:#64748b;">
-              <div style="font-weight:700;color:var(--accent);margin-bottom:0.75rem;font-size:0.68rem;">Send Cryptocurrency</div>
-              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem 0.6rem;margin-bottom:0.4rem;font-size:0.6rem;color:#94a3b8;">Recipient phone or wallet address</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.4rem;">
-                <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem;font-size:0.6rem;color:#94a3b8;">Amount (BTC)</div>
-                <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem;font-size:0.6rem;color:#94a3b8;">≈ USD value</div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:var(--text-small);color:#475569;">
+              <div style="font-weight:700;color:var(--accent);margin-bottom:0.75rem;font-size:var(--text-small);">Send Cryptocurrency</div>
+              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem 0.6rem;margin-bottom:0.4rem;font-size:var(--text-small);color:#475569;">Recipient phone or wallet address</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:0.4rem;margin-bottom:0.4rem;">
+                <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem;font-size:var(--text-small);color:#475569;">Amount (BTC)</div>
+                <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem;font-size:var(--text-small);color:#475569;">≈ USD value</div>
               </div>
-              <div style="background:var(--accent);border-radius:0.25rem;padding:0.4rem;font-size:0.6rem;font-weight:700;color:white;text-align:center;">Review & Send</div>
+              <div style="background:var(--accent);border-radius:0.25rem;padding:0.4rem;font-size:var(--text-small);font-weight:700;color:white;text-align:center;">Review & Send</div>
             </div>
-            <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Simple send flow — recipient by phone number or wallet address, with real-time USD equivalent shown for transparency.</p>
+            <p style="font-size:var(--text-small);color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Simple send flow — recipient by phone number or wallet address, with real-time USD equivalent shown for transparency.</p>
           </div>
         </div>
         <!-- Screen 3 -->
         <div style="background:var(--paper);border:1px solid var(--border);border-radius:0.5rem;overflow:hidden;">
-          <div style="background:var(--ink);padding:0.75rem 1rem;font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);">Screen 3 — Blockchain View</div>
+          <div style="background:var(--ink);padding:0.75rem 1rem;font-size:var(--text-label);font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);">Screen 3 — Blockchain View</div>
           <div style="padding:1.5rem;">
-            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:0.7rem;color:#64748b;">
-              <div style="font-weight:700;color:var(--accent);margin-bottom:0.75rem;font-size:0.68rem;">₿ Bitcoin Dashboard</div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-bottom:0.5rem;">
-                <div style="background:#dcfce7;border-radius:0.25rem;padding:0.4rem;font-size:0.6rem;color:#166534;font-weight:700;">↑ $42,350</div>
-                <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem;font-size:0.6rem;color:#64748b;">24h: +2.4%</div>
+            <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.5rem;padding:1rem;font-size:var(--text-small);color:#475569;">
+              <div style="font-weight:700;color:var(--accent);margin-bottom:0.75rem;font-size:var(--text-small);">₿ Bitcoin Dashboard</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr));gap:0.4rem;margin-bottom:0.5rem;">
+                <div style="background:#dcfce7;border-radius:0.25rem;padding:0.4rem;font-size:var(--text-small);color:#166534;font-weight:700;">↑ $42,350</div>
+                <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.4rem;font-size:var(--text-small);color:#475569;">24h: +2.4%</div>
               </div>
-              <div style="font-size:0.55rem;font-weight:600;color:#64748b;margin-bottom:0.25rem;text-transform:uppercase;">Recent Transactions</div>
-              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.35rem;font-size:0.55rem;color:#94a3b8;margin-bottom:0.2rem;">Sent 0.005 BTC → DNF</div>
-              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.35rem;font-size:0.55rem;color:#94a3b8;">Received 0.01 BTC</div>
+              <div style="font-size:var(--text-label);font-weight:600;color:#475569;margin-bottom:0.25rem;text-transform:uppercase;">Recent Transactions</div>
+              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.35rem;font-size:var(--text-small);color:#475569;margin-bottom:0.2rem;">Sent 0.005 BTC → DNF</div>
+              <div style="background:#e2e8f0;border-radius:0.25rem;padding:0.35rem;font-size:var(--text-small);color:#475569;">Received 0.01 BTC</div>
             </div>
-            <p style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Portfolio and blockchain data view — users see live price, transaction history, and mining data without leaving Chase.</p>
+            <p style="font-size:var(--text-small);color:var(--ink-soft);margin-top:0.75rem;line-height:1.6;">Portfolio and blockchain data view — users see live price, transaction history, and mining data without leaving Chase.</p>
           </div>
         </div>
       </div>
@@ -677,7 +690,7 @@
         <span class="eyebrow-num">10</span>
         <h2 class="eyebrow-title">Success Metrics</h2>
       </div>
-      <p style="font-size:1rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:65ch;" class="reveal">Four top-line metrics define what a successful crypto wallet launch looks like for Chase — spanning growth, retention, adoption, and customer satisfaction.</p>
+      <p style="font-size:var(--text-body);color:var(--on-dark-muted);line-height: var(--leading);max-width:var(--measure);" class="reveal">Four top-line metrics define what a successful crypto wallet launch looks like for Chase — spanning growth, retention, adoption, and customer satisfaction.</p>
       <div class="metrics-grid reveal">
         <div class="metric-card">
           <div class="metric-val">300K+</div>
