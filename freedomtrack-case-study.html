@@ -64,11 +64,11 @@
 
     .hero-meta { display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.1s ease both; flex-wrap: wrap; }
     .hero-tag { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #a5b4fc; background: rgba(79,70,229,0.2); border: 1px solid rgba(79,70,229,0.4); padding: 0.25rem 0.75rem; }
-    .hero-tag-plain { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+    .hero-tag-plain { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.75); }
 
     .case-hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 4.5vw, 4.5rem); color: #fff; line-height: 1.05; margin-bottom: 1.25rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.2s ease both; }
     .case-hero h1 em { font-style: italic; color: rgba(255,255,255,0.4); }
-    .case-hero p.hero-desc { font-size: 1rem; color: rgba(255,255,255,0.55); max-width: 60ch; line-height: 1.8; position: relative; z-index: 1; animation: fadeUp 0.6s 0.3s ease both; }
+    .case-hero p.hero-desc { font-size: 1rem; color: rgba(255,255,255,0.85); max-width: 60ch; line-height: 1.8; position: relative; z-index: 1; animation: fadeUp 0.6s 0.3s ease both; }
     .hero-stats-row { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); position: relative; z-index: 1; animation: fadeUp 0.6s 0.4s ease both; flex-wrap: wrap; }
     .hero-stat-val { font-family: var(--serif); font-size: 1.8rem; color: #fff; line-height: 1; margin-bottom: 0.2rem; }
     .hero-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -130,6 +130,9 @@
     .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
     .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.85rem 1.75rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s, transform 0.2s; }
     .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .hero-cta { margin-top: 2rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.4s ease both; }
+    .btn-light { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff; color: var(--ink); text-decoration: none; padding: 0.85rem 1.75rem; font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s, transform 0.2s; }
+    .btn-light:hover { background: var(--accent-light); transform: translateY(-2px); }
     .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); text-decoration: none; font-size: 0.82rem; padding: 0.85rem 1.75rem; border: 1px solid var(--border); transition: color 0.2s, border-color 0.2s; }
     .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -194,6 +197,12 @@
       </div>
       <h1>Freedom<em>Track</em></h1>
       <p class="hero-desc">From a flashy prototype to an AI product people can trust with their money.</p>
+      <div class="hero-cta">
+        <a href="https://freedomtrack.marclouischarles.com" target="_blank" rel="noopener noreferrer" class="btn-light">
+          View Live App
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </section>
 
     <section class="case-section alt-bg" id="snapshot">
@@ -221,7 +230,7 @@
       </div>
       <div class="role reveal">
         <h3>My Role</h3>
-        <p>Product manager. I made the product, scope and risk decisions, approved every plan, ran the database changes and tested by hand. Claude Code wrote the code. The project started during the TechFleet AI Development Residency in 2026 and continued after it.</p>
+        <p>Product manager with 15+ years in banking, mostly risk and controls. I made the product, scope and risk decisions, approved every plan, ran the database changes and tested by hand. Claude Code wrote the code. The project started during the TechFleet AI Development Residency in 2026 and continued after it.</p>
       </div>
     </section>
 
@@ -230,7 +239,7 @@
         <span class="eyebrow-num">02</span>
         <h2 class="eyebrow-title">The Problem and Who It Is For</h2>
       </div>
-      <p class="prose reveal">FreedomTrack is for working professionals, about 28 to 40, with steady income and debt that barely goes down. They need to see why progress is slow, what would help, and why they should trust the answer.</p>
+      <p class="prose reveal">FreedomTrack is for working professionals, about 28 to 40, with steady income and consumer debt. They need to see why progress is slow, what would help, and why they should trust the answer.</p>
       <figure class="shot">
         <picture>
           <source media="(max-width: 900px)" srcset="images/freedomtrack-summary-phone.webp" width="1290" height="4254" />
@@ -314,7 +323,7 @@
         <span class="eyebrow-num">05</span>
         <h2 class="eyebrow-title">How I Tested It</h2>
       </div>
-      <p class="prose reveal">I made the product, scope and risk decisions, approved every plan, ran the database changes and tested by hand. Claude Code wrote the code and ran the automated tests and attacks.</p>
+      <p class="prose reveal">I tested it the way I’d test a control at a bank: find the weakness, fix it, then prove the fix works. Claude Code ran the automated tests and attacks.</p>
       <div class="two-grid reveal">
         <div class="card">
           <h3>Architecture</h3>
@@ -322,7 +331,7 @@
         </div>
         <div class="card">
           <h3>Security</h3>
-          <p>Attacks on the live site, repeated after the fixes.</p>
+          <p>Attacks on the live site, aimed at everything that had changed.</p>
         </div>
         <div class="card">
           <h3>AI Answers</h3>
@@ -345,7 +354,7 @@
         <div><dt>Security</dt><dd>In the latest re-test, 37 attacks found 3 weaknesses. All 3 are fixed, and the attacks that worked now fail. No High or Critical findings are open.</dd></div>
         <div><dt>AI answers</dt><dd>All 43 AI explanations passed every check. All 18 What if? tests gave a correct answer. In 2 of them, the app used its standard wording instead of the AI’s, as designed.</dd></div>
         <div><dt>Page loading</dt><dd>Pages no longer jump while they load. Income &amp; expenses went from 0.263 to 0.000 (under 0.1 is good).</dd></div>
-        <div><dt>Users</dt><dd>No results yet. I do not know yet whether the app helps people.</dd></div>
+        <div><dt>Users</dt><dd>No results yet. I do not know whether the app helps people.</dd></div>
       </dl>
     </section>
 
@@ -365,11 +374,11 @@
         </div>
         <div class="reflection-card highlight">
           <h3>A Fix Is Not Finished Until the Attack Fails</h3>
-          <p>I closed each finding only after the attack failed on the live site.</p>
+          <p>Findings stayed open even after the new code went live, until I had proof.</p>
         </div>
         <div class="reflection-card highlight">
           <h3>Copy the Look, Not the Product</h3>
-          <p>I kept the style, but replaced labels like “Monthly Liquidity” with plain words.</p>
+          <p>I replaced labels like “Monthly Liquidity” with plain words.</p>
         </div>
       </div>
     </section>
