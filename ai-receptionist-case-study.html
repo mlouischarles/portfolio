@@ -133,6 +133,11 @@
     .facts li { max-width: none; padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 2px solid var(--accent); font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
     .facts strong { color: var(--ink); font-weight: 500; }
 
+    /* SCREENSHOT */
+    .shot { margin-top: 3rem; max-width: 47.5rem; }
+    .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); background: #eef2f4; }
+    .shot figcaption { margin-top: 0.6rem; font-size: var(--text-small); color: var(--ink-soft); }
+
     /* TABLES */
     .case-table { width: 100%; max-width: 52rem; margin-top: 2.5rem; border-collapse: collapse; background: var(--paper); border: 1px solid var(--border); font-size: var(--text-card); line-height: var(--leading); }
     .case-table th, .case-table td { padding: 1rem 1.25rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
@@ -241,6 +246,13 @@
         <li><strong>Status:</strong> a working demo with a made-up company, Apex Plumbing. Callers type instead of talk. Bookings go to a real Google Calendar and a dashboard with its own sign-in. It doesn't take phone calls yet and has no customers.</li>
         <li><strong>Built with:</strong> TypeScript, PostgreSQL, Google Calendar, Claude Sonnet 5.5 for the conversation and Claude Haiku 5.5 for the separate emergency check.</li>
       </ul>
+      <figure class="shot">
+        <picture>
+          <source media="(max-width: 700px)" srcset="images/ai-receptionist-dashboard-phone.png" width="1125" height="4452" />
+          <img src="images/ai-receptionist-dashboard.png" width="2280" height="3960" loading="lazy" alt="Dashboard for Apex Plumbing. At the top: 2 people are waiting for a call back. Under Messages to answer, an urgent message about a leaking water heater comes first, then a request for a kitchen sink price. Each has a button to call and a button to mark it handled. Under Upcoming visits: drain cleaning today, 2 PM to 4 PM, and faucet repair tomorrow, 10 AM to 12 PM." />
+        </picture>
+        <figcaption>The contractor's dashboard, with sample data</figcaption>
+      </figure>
     </section>
 
     <section class="case-section alt-bg" id="problem">
