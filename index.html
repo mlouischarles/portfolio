@@ -565,6 +565,45 @@
       transition: color 0.2s, border-color 0.2s;
     }
     .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+    .contact-email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+    .contact-email-options { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .contact-email-option {
+      position: relative;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.4rem 1rem;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8);
+      font-family: inherit;
+      font-size: var(--text-small);
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .contact-email-option:hover { background: rgba(200,98,42,0.15); color: var(--paper); }
+    button.contact-email-option { min-width: 8.5rem; } /* Same width when it says "Copied" */
+    .contact-email:focus-visible,
+    .contact-email-option:focus-visible,
+    .persistent-contact-bar a:focus-visible,
+    .email-copy-btn:focus-visible {
+      outline: 2px solid var(--paper);
+      outline-offset: 3px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     .contact-links { display: flex; flex-direction: column; gap: 1px; }
     .contact-link-item {
       position: relative;
@@ -640,10 +679,12 @@
       flex-wrap: wrap;
       pointer-events: auto; /* Required since parent is none */
     }
-    .email-text {
+    .persistent-contact-bar .email-text {
       font-size: var(--text-body);
-      color: white;
+      font-weight: inherit;
       font-family: monospace;
+      letter-spacing: normal;
+      text-transform: none;
     }
     .email-copy-btn {
       background: rgba(255,255,255,0.08);
@@ -1346,10 +1387,16 @@
     <div class="reveal">
       <p class="contact-lead">"Let's build something worth building."</p>
       <p class="contact-sub">Whether you're looking for a PM to join your team, want to collaborate on an AI product, or just want to talk shop — I'd love to hear from you.</p>
-      <a href="mailto:mlouischarles@gmail.com" class="contact-email" onclick="window.location.href=this.href; return false;">
-        mlouischarles@gmail.com
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+      <div class="contact-email-row">
+        <a href="mailto:mlouischarles@gmail.com" class="contact-email">
+          <span id="contact-address">mlouischarles@gmail.com</span>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="contact-email-options">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=mlouischarles@gmail.com" target="_blank" rel="noopener noreferrer" class="contact-email-option">Open in Gmail<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <button type="button" class="contact-email-option" data-copy-from="contact-address">Copy address</button>
+        </div>
+      </div>
     </div>
     <div class="reveal">
       <div class="contact-links">
@@ -1366,23 +1413,50 @@
     </div>
   </div>
   <div class="contact-footer">
-    <span>© 2025 Marc A. Louis-Charles. All rights reserved.</span>
+    <span>© 2027 Marc A. Louis-Charles. All rights reserved.</span>
     <span>Built with care.</span>
   </div>
 </section>
 
 <!-- Persistent Contact Bar -->
 <div class="persistent-contact-bar">
-  <a href="mailto:mlouischarles@gmail.com" class="mobile-only-email" onclick="window.location.href='mailto:mlouischarles@gmail.com'; return false;" style="cursor:pointer;">EMAIL</a>
+  <a href="mailto:mlouischarles@gmail.com" class="mobile-only-email">EMAIL</a>
   <div class="email-display desktop-only-email">
-    <span class="email-text">mlouischarles@gmail.com</span>
-    <button class="email-copy-btn" onclick="navigator.clipboard.writeText('mlouischarles@gmail.com'); this.innerText='✓ Copied'; setTimeout(() => this.innerText='Copy', 2000);">Copy</button>
+    <a href="mailto:mlouischarles@gmail.com" class="email-text" id="bar-address">mlouischarles@gmail.com</a>
+    <button type="button" class="email-copy-btn" data-copy-from="bar-address" aria-label="Copy email address">Copy</button>
   </div>
   <a href="https://www.linkedin.com/in/marc-louis-charles-5764628/" target="_blank">LinkedIn</a>
   <a href="https://mlouischarles.github.io/portfolio/Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
 </div>
 
+<div id="copy-status" class="visually-hidden" role="status"></div>
+
 <script>
+  // Copy buttons: say "Copied" only if it worked. If not, select the address.
+  const copyStatus = document.getElementById('copy-status');
+  document.querySelectorAll('[data-copy-from]').forEach(button => {
+    const address = document.getElementById(button.dataset.copyFrom);
+    const label = button.textContent;
+    let resetTimer;
+    button.addEventListener('click', async () => {
+      clearTimeout(resetTimer);
+      copyStatus.textContent = '';
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        button.textContent = '✓ Copied';
+        copyStatus.textContent = 'Copied';
+      } catch {
+        button.textContent = label;
+        window.getSelection().selectAllChildren(address);
+        copyStatus.textContent = 'Could not copy. The address is selected so you can copy it.';
+      }
+      resetTimer = setTimeout(() => {
+        button.textContent = label;
+        copyStatus.textContent = '';
+      }, 2000);
+    });
+  });
+
   const reveals = document.querySelectorAll('.reveal');
   const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
   const revealOnScroll = new IntersectionObserver(function(entries, observer) {
