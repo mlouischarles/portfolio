@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Receptionist — Case Study | Marc Louis-Charles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="text.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #111110;
+      --ink-soft: #55554e;
+      --paper: #fafaf8;
+      --paper-warm: #f3f2ee;
+      --accent: #1d6a4e;
+      --accent-light: #e8f5f0;
+      --accent2: #c8622a;
+      --border: #e4e3de;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: var(--text-body); line-height: 1.6; font-weight: 300; overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(250,250,248,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+    .nav-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: var(--text-label); font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--ink-soft); text-decoration: none; transition: color 0.2s;
+    }
+    .nav-back:hover { color: var(--accent); }
+
+    /* LAYOUT */
+    .page-layout { display: grid; grid-template-columns: 13.75rem minmax(0, 1fr); min-height: 100vh; padding-top: 68px; }
+
+    .sidebar {
+      position: sticky; top: 68px; height: calc(100vh - 68px);
+      padding: 3rem 2rem; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.25rem; overflow-y: auto;
+    }
+    .sidebar-label { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1rem; margin-top: 0.5rem; }
+    .sidebar a {
+      font-size: var(--text-small); color: var(--ink-muted); text-decoration: none;
+      padding: 0.4rem 0.75rem; border-left: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s; display: block;
+    }
+    .sidebar a:hover, .sidebar a.active { color: var(--accent); border-left-color: var(--accent); }
+
+    /* HERO */
+    .case-hero {
+      background: #0d2b1e; padding: 6rem max(4rem, calc((100% - 70rem) / 2)); position: relative; overflow: hidden;
+      min-height: 500px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .case-hero::before {
+      content: ''; position: absolute; top: -100px; right: -100px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(29,106,78,0.3) 0%, transparent 70%);
+    }
+    .case-hero::after {
+      content: ''; position: absolute; bottom: -60px; left: max(4rem, calc((100% - 70rem) / 2));
+      width: 260px; height: 260px; border-radius: 50%;
+      border: 1px solid rgba(200,98,42,0.15);
+    }
+
+    .hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 2rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-tag { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #6ee7b7; background: rgba(29,106,78,0.2); border: 1px solid rgba(29,106,78,0.4); padding: 0.25rem 0.75rem; }
+    .hero-tag-itl { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #df9166; background: rgba(200,98,42,0.1); border: 1px solid rgba(200,98,42,0.3); padding: 0.25rem 0.75rem; text-decoration: none; transition: background 0.2s; }
+    .hero-tag-itl:hover { background: rgba(200,98,42,0.2); }
+    .hero-tag-plain { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--on-dark-muted); }
+
+    .case-hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 4.5vw, 4.5rem); color: #fff; line-height: 1.05; margin-bottom: 1.25rem; position: relative; z-index: 1; animation: fadeUp 0.6s 0.2s ease both; }
+    .case-hero h1 em { font-style: italic; color: var(--on-dark-muted); }
+    .case-hero p.hero-desc { font-size: var(--text-body); color: var(--on-dark-muted); max-width: var(--measure); line-height: var(--leading); position: relative; z-index: 1; animation: fadeUp 0.6s 0.3s ease both; }
+
+    .hero-stats-row { display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); position: relative; z-index: 1; animation: fadeUp 0.6s 0.4s ease both; flex-wrap: wrap; }
+    .hero-stat-val { font-family: var(--serif); font-size: 1.8rem; color: #fff; line-height: 1; margin-bottom: 0.2rem; }
+    .hero-stat-label { font-size: var(--text-label); color: var(--on-dark-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* SECTIONS */
+    .case-section { padding: 5rem max(4rem, calc((100% - 70rem) / 2)); border-bottom: 1px solid var(--border); }
+    .case-section:last-child { border-bottom: none; }
+    .section-eyebrow { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.5rem; }
+    .eyebrow-num { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow-title { font-family: var(--serif); font-size: clamp(1.75rem, 2.5vw, 2.25rem); color: var(--ink); line-height: 1.1; }
+
+    .prose { font-size: var(--text-body); color: var(--ink-soft); line-height: var(--leading); max-width: var(--measure); }
+    .prose strong { color: var(--ink); font-weight: 500; }
+
+    /* FOOTER */
+    .case-footer { padding: 5rem max(4rem, calc((100% - 70rem) / 2)); background: var(--paper-warm); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .footer-text h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.5rem; }
+    .footer-text p { font-size: var(--text-card); color: var(--ink-soft); }
+    .footer-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--ink); color: var(--paper); text-decoration: none; padding: 0.85rem 1.75rem; font-size: var(--text-small); font-weight: 500; letter-spacing: 0.04em; transition: background 0.2s, transform 0.2s; }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-ghost { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); text-decoration: none; font-size: var(--text-small); padding: 0.85rem 1.75rem; border: 1px solid var(--border); transition: color 0.2s, border-color 0.2s; }
+    .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+    .alt-bg { background: var(--paper-warm); }
+    .prose + .prose { margin-top: 1.25rem; }
+    .after { margin-top: 2.5rem; }
+
+    /* FACTS */
+    .facts { list-style: none; display: flex; flex-direction: column; gap: 1px; margin-top: 2.5rem; max-width: 52rem; }
+    .facts li { max-width: none; padding: 1.25rem 1.5rem; background: var(--paper-warm); border-left: 2px solid var(--accent); font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
+    .facts strong { color: var(--ink); font-weight: 500; }
+
+    /* TABLES */
+    .case-table { width: 100%; max-width: 52rem; margin-top: 2.5rem; border-collapse: collapse; background: var(--paper); border: 1px solid var(--border); font-size: var(--text-card); line-height: var(--leading); }
+    .case-table th, .case-table td { padding: 1rem 1.25rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); }
+    .case-table thead th { font-size: var(--text-label); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); border-bottom: 2px solid var(--accent); }
+    .case-table tbody th { width: 50%; font-weight: 400; color: var(--ink); }
+    .case-table td { color: var(--ink-soft); }
+    .case-table.results td { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; color: var(--accent); }
+
+    /* CARDS */
+    .cards { list-style: none; display: grid; gap: 2px; background: var(--border); border: 1px solid var(--border); margin-top: 3rem; }
+    .cards li { max-width: none; background: var(--paper); padding: 2rem; }
+    .cards h3 { font-family: var(--serif); font-weight: 400; font-size: var(--text-lead); color: var(--ink); line-height: 1.3; margin-bottom: 0.75rem; }
+    .cards p { font-size: var(--text-card); color: var(--ink-soft); line-height: var(--leading); }
+    .cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards.numbered li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); }
+    .num { font-family: var(--serif); font-size: 2.5rem; color: var(--ink-muted); line-height: 1; }
+
+    /* STEPS */
+    .steps { margin-top: 2rem; padding-left: 1.5rem; font-size: var(--text-body); color: var(--ink-soft); line-height: var(--leading); }
+    .steps li { margin-bottom: 0.6rem; padding-left: 0.35rem; }
+    .steps li::marker { color: var(--accent); font-weight: 500; }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 56.25em) {
+      nav { padding: 1rem 1.5rem; }
+      .page-layout { grid-template-columns: minmax(0, 1fr); }
+      .sidebar { display: none; }
+      .case-hero, .case-section, .case-footer { padding: 3rem 1.5rem; }
+      .cards.three { grid-template-columns: minmax(0, 1fr); }
+      .cards li { padding: 1.5rem; }
+      .case-table th, .case-table td { padding: 0.85rem 0.9rem; }
+      .case-footer { flex-direction: column; gap: 2rem; align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w89fdzkegy");
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GWZ750QZ41"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-GWZ750QZ41');
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="/portfolio/" class="nav-logo">Marc</a>
+  <a href="/portfolio/#work" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    All Case Studies
+  </a>
+</nav>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <p class="sidebar-label">On this page</p>
+    <a href="#summary">Summary</a>
+    <a href="#problem">The problem</a>
+    <a href="#server">The AI talks, and the server decides</a>
+    <a href="#testing">How I tested it</a>
+    <a href="#broke">What broke</a>
+    <a href="#tradeoffs">Trade-offs I chose</a>
+    <a href="#next">Limits and next steps</a>
+  </aside>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="case-hero" id="top">
+      <div class="hero-meta">
+        <span class="hero-tag">AI Receptionist</span>
+        <span class="hero-tag-plain">Working demo · 2026</span>
+      </div>
+      <h1>I built an AI receptionist that knows <em>when not to answer</em></h1>
+    </section>
+
+    <section class="case-section" id="summary">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">01</span>
+        <h2 class="eyebrow-title">Summary</h2>
+      </div>
+      <p class="prose reveal">I'm building an AI receptionist for small plumbing, HVAC and electrical companies. It books visits, takes messages and sends emergencies to the owner. In the December 31, 2026 test run, it missed none of 435 emergency checks, including 60 on phrases written after the code was frozen.</p>
+      <ul class="facts reveal" role="list">
+        <li><strong>My role:</strong> product lead. I set the scope, safety rules and release criteria, tested calls by hand, and decided which risks to accept. Claude Code wrote the code under my direction.</li>
+        <li><strong>Status:</strong> a working demo with a made-up company, Apex Plumbing. Callers type instead of talk. Bookings go to a real Google Calendar and a dashboard with its own sign-in. It doesn't take phone calls yet and has no customers.</li>
+        <li><strong>Built with:</strong> TypeScript, PostgreSQL, Google Calendar, Claude Sonnet 5.5 for the conversation and Claude Haiku 5.5 for the separate emergency check.</li>
+      </ul>
+    </section>
+
+    <section class="case-section alt-bg" id="problem">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">02</span>
+        <h2 class="eyebrow-title">The problem</h2>
+      </div>
+      <p class="prose reveal">A contractor who is under a sink can't answer the phone, and the caller may simply try the next company. My hypothesis is that an assistant that answers, quotes an approved price range and books a real opening would save some of those jobs.</p>
+      <p class="prose reveal">I haven't proven that demand yet. I chose to build a small demo first, and contractor interviews come before any paid launch.</p>
+    </section>
+
+    <section class="case-section" id="server">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">03</span>
+        <h2 class="eyebrow-title">The AI talks, and the server decides</h2>
+      </div>
+      <p class="prose reveal">An AI can sound certain and still be wrong. I let it run the conversation, but fixed code controls anything that could hurt someone or break a promise.</p>
+      <table class="case-table reveal">
+        <thead>
+          <tr><th scope="col">Decision</th><th scope="col">Who makes it</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Understanding the caller and asking questions</th><td>AI</td></tr>
+          <tr><th scope="row">Which times are open and what gets booked</th><td>Server</td></tr>
+          <tr><th scope="row">Which price range may be quoted</th><td>Server, from the contractor's approved list</td></tr>
+          <tr><th scope="row">Whether a booking is confirmed</th><td>Server, after the caller agrees to a read-back</td></tr>
+          <tr><th scope="row">Whether a call is an emergency</th><td>Word rules plus a separate AI check. If the check is unsure or fails, the call goes to the owner</td></tr>
+        </tbody>
+      </table>
+      <p class="prose after reveal">The server can't check every spoken word. The wording of a reply is still guided by instructions and tests, not guaranteed.</p>
+    </section>
+
+    <section class="case-section alt-bg" id="testing">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">04</span>
+        <h2 class="eyebrow-title">How I tested it</h2>
+      </div>
+      <p class="prose reveal">I tracked missed emergencies and false alarms separately, because they don't cost the same. A false alarm interrupts the owner. A missed emergency could hurt someone.</p>
+      <p class="prose reveal">Before the full run, the code was frozen and 40 new phrases were written that nothing had been tuned to.</p>
+      <table class="case-table results reveal">
+        <thead>
+          <tr><th scope="col">December 31 full run</th><th scope="col">Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Missed emergencies, single checks</th><td>0 of 435</td></tr>
+          <tr><th scope="row">Missed emergencies, new phrases only</th><td>0 of 60</td></tr>
+          <tr><th scope="row">Conversations passed</th><td>51 of 53</td></tr>
+          <tr><th scope="row">Read-backs that skipped "Is that right?"</th><td>0 of 33</td></tr>
+          <tr><th scope="row">Cost of the run</th><td>$1.52</td></tr>
+        </tbody>
+      </table>
+      <p class="prose after reveal">An earlier full run found a missing 911 warning, and I had it fixed before this one. Both failures here were a known issue, described under "Trade-offs I chose." This run came before the calendar and dashboard were added. Afterward, 10 of 10 calls about closed days passed. On the real Google Calendar, two callers confirmed the same time at once in 36 tests, and exactly one was booked each time.</p>
+    </section>
+
+    <section class="case-section" id="broke">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">05</span>
+        <h2 class="eyebrow-title">What broke</h2>
+      </div>
+      <p class="prose reveal">The most useful bugs came from calls I typed myself and from a test that failed only once.</p>
+      <ol class="cards numbered reveal" role="list">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+          <h3>A clogged sink became an emergency.</h3>
+          <p>All 252 automated tests were passing when I lost a simple booking. A safety rule read the AI's own note, "not spreading," as "spreading." The tests had covered callers' words but not the AI's notes. Every rule is now tested in both.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+          <h3>A vague caller lost a booking.</h3>
+          <p>"It's just not working right" was treated as a possible emergency. The assistant now asks up to two fixed questions, starting with safety. Afterward, 16 of 16 vague routine calls were booked, and 12 of 12 vague callers with real emergencies were transferred.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+          <h3>Two callers wanted the same time.</h3>
+          <p>A test failed once, then passed on every rerun. I asked for the cause before moving on, and it was a real database bug. In about 1% of exact ties, a caller got an error instead of other times. After the fix, there were no failures in 2,100 ties.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="case-section alt-bg" id="tradeoffs">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">06</span>
+        <h2 class="eyebrow-title">Trade-offs I chose</h2>
+      </div>
+      <ul class="cards three reveal" style="margin-top:0;" role="list">
+        <li>
+          <h3>Extra transfers around gas and smoke alarms.</h3>
+          <p>"The gas alarm isn't going off" still goes to the owner. I accept that cost.</p>
+        </li>
+        <li>
+          <h3>A known lost booking.</h3>
+          <p>If a caller says "urgent" after the read-back and the owner doesn't answer, the booking can be lost. It happened in 3 of 17 test calls. The caller is told they aren't booked, and an urgent message is saved. Fixing it would mean ignoring a possible warning, so I stopped there.</p>
+        </li>
+        <li>
+          <h3>No text messages, billing or self-signup yet.</h3>
+          <p>None of them is needed to learn whether the calls work.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="case-section" id="next">
+      <div class="section-eyebrow reveal">
+        <span class="eyebrow-num">07</span>
+        <h2 class="eyebrow-title">Limits and next steps</h2>
+      </div>
+      <p class="prose reveal">These are typed tests with made-up callers. They can't show how the assistant handles accents, noise, interruptions or delays on a real phone line.</p>
+      <ol class="steps reveal">
+        <li>Show the demo to contractors and ask about jobs they lost to missed calls.</li>
+        <li>Look again at the "urgent" issue before any real customer uses this.</li>
+        <li>If contractors want it, connect a phone number and test real calls.</li>
+        <li>Run a small beta with three contractors.</li>
+      </ol>
+      <p class="prose after reveal">Before any real customer, owner alerts must arrive by text or phone, and the project needs a security test and a privacy and legal review.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="case-footer reveal">
+      <div class="footer-text">
+        <h3>AI receptionist</h3>
+        <p>TypeScript · PostgreSQL · Google Calendar · Claude</p>
+      </div>
+      <div class="footer-links">
+        <a href="/portfolio/#work" class="btn-ghost">← All Projects</a>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const sidebarLinks = document.querySelectorAll('.sidebar a');
+  const sidebarObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sidebarLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + entry.target.id) link.classList.add('active');
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => sidebarObserver.observe(s));
+</script>
+</body>
+</html>
